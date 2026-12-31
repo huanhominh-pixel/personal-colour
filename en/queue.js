@@ -37,7 +37,7 @@ export function setupQueue(root, { local, open, auto }) {
   return {
     refresh,
     add(files) {
-      const list = [...files].map((file) => ({ file, name: file.name, time: file.lastModified, status: 'new' })); dropped = [...list, ...dropped]; draw();
+      const list = [...files].map((file) => ({ file, name: file.name, time: file.lastModified, status: 'new' })); const same = (x) => `${x.name}|${x.file.size}`, fresh = new Set(list.map(same)); dropped = [...list.filter((x, i) => list.findIndex((y) => same(y) === same(x)) === i), ...dropped.filter((x) => !fresh.has(same(x)))]; draw();
       openFirst(list);
     },
     // Nút Bắt đầu phân tích: trả về false khi chưa có ảnh nào để mở

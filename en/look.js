@@ -45,6 +45,6 @@ export function makeupFor(id, m) {
     { name: 'Eyes', shades: eye, note: warm ? 'Gold or bronze shimmer. Avoid silver and cool grey.' : 'Silver or pearl shimmer. Avoid orange and bronze.' },
     { name: 'Eyeliner', shades: liner, note: clear ? 'A defined line to preserve the contrast.' : soft || s.at[1] > 0.5 ? 'Avoid pure black and smudge the line softly.' : 'A fine line, deepening towards the outer corner.' },
     { name: 'Lipstick', shades: lip, note: `${soft ? 'Soft matte or satin' : clear ? 'Gloss or satin' : 'Satin'}. Avoid ${warm ? 'magenta and blue-based reds' : 'orange and yellow-browns'}.` },
-    { name: 'Nail polish', shades: [s.face[0], s.face[1], s.accent[0], s.base[0]].filter((x, i, a) => all.includes(x) && a.indexOf(x) === i), note: `Taken directly from the ${s.name} palette, so hands and clothing match.` },
+    { name: 'Nail polish', shades: [s.face[0], s.face[1], s.accent[0], s.base[0]].filter((x, i, a) => all.includes(x) && a.indexOf(x) === i), note: `Taken directly from the ${s.name} palette, so nails and clothing match.` },
   ];
 }

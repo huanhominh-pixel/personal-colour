@@ -32,12 +32,12 @@ export function check({ m, tests, result, shots, drapes }) {
       bad ? `Possibly caused by ${d > 0 ? 'a highlight' : 'a hair shadow'}.${no ? ` Recalculated without the forehead, the leading sub-season ${kept ? 'does not change' : `becomes ${name(no.primary)}`}.` : ''}` : 'No action needed.');
   }
   const wrong = Math.abs(result.warmth) > LIMITS.side && Math.sign(at[0]) !== Math.sign(result.warmth);
-  add('side', 'twelve_types', wrong, wrong ? 'The palette falls on the opposite side of the warm–cool axis' : 'The palette agrees with the warm–cool axis',
+  add('side', 'twelve_types', wrong, wrong ? 'The palette falls on the opposite side of the warm–cool axis' : 'The palette does not conflict with the warm–cool axis',
     wrong ? 'Test gold and silver again, then try the orange-red and cherry red drapes.' : 'No action needed.');
   const clear = result.primary.endsWith('_trong'), soft = result.primary.endsWith('_diu'), odd = (clear && result.clarity < 0) || (soft && result.clarity > 0);
-  add('contrast', 'contrast', odd, odd ? `The contrast level conflicts with ${name(result.primary)}` : 'The contrast level is consistent with the sub-season',
+  add('contrast', 'contrast', odd, odd ? `The contrast level conflicts with ${name(result.primary)}` : 'The contrast level does not conflict with the sub-season',
     odd ? 'Measure hair and eye lightness again, then try the bright red and dusty red drapes.' : 'No action needed.');
-  add('tests', 'phone_colour', result.conflict, result.conflict ? 'The skin tests conflict with the photo measurements' : 'The skin tests agree with the photo measurements',
+  add('tests', 'phone_colour', result.conflict, result.conflict ? 'The skin tests conflict with the photo measurements' : 'The skin tests do not conflict with the photo measurements',
     result.conflict ? 'Give priority to real drapes. Test again in daylight on bare skin.' : 'No action needed.');
   const moved = cases.filter((c) => !['base', 'hair'].includes(c.id) && c.primary !== cases[0].primary);
   add('stability', 'phone_colour', moved.length > 0, moved.length ? `The leading sub-season changes in ${moved.length} of the tested cases` : 'The leading sub-season holds under every assumption',
@@ -57,7 +57,7 @@ export function check({ m, tests, result, shots, drapes }) {
   if (drapes?.score) {
     const photo = classify(m, { metal: 'unsure', white: 'unsure', drape: 'unsure', hair: tests.hair });
     const off = Object.keys(AXIS_NAMES).filter((k) => Math.abs(drapes.score[k]) > 0.3 && Math.abs(photo[k]) > 0.2 && Math.sign(drapes.score[k]) !== Math.sign(photo[k]));
-    add('drapes', 'context', off.length > 0, off.length ? `The drape record conflicts with the measurements on this axis: ${off.map((k) => AXIS_NAMES[k]).join(', ')}` : 'The drape record agrees with the measurements',
+    add('drapes', 'context', off.length > 0, off.length ? `The drape record conflicts with the measurements on this axis: ${off.map((k) => AXIS_NAMES[k]).join(', ')}` : 'The drape record does not conflict with the measurements',
       off.length ? 'Give priority to real drapes. Colours on a screen cannot replace fabric.' : 'No action needed.');
   }
 

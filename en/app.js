@@ -15,6 +15,7 @@ import { makeReport, deliver, share, saveToFolder, pause } from './export.js';
 import { WEB } from './dom.js';
 import { keepLines } from './lines.js';
 import { checkPerson, personOf } from './person.js';
+import { passes, distinct, crowded, closeUp, turned, box, quarter, spin, cutOff } from './faces.js';
 
 { const plain = globalThis.fetch; globalThis.fetch = (u, o = {}) => (/^\/?api\//.test(u) ? plain(u, { ...o, headers: { ...o.headers, 'X-Lang': 'en' } }) : plain(u, o)); }
 
@@ -48,7 +49,7 @@ let landmarker;
 function loadLandmarker() {
   landmarker ??= (async () => {
     const { FaceLandmarker, FilesetResolver } = await import('../vendor/vision_bundle.mjs');
-    return FaceLandmarker.createFromOptions(await FilesetResolver.forVisionTasks(new URL('../vendor/wasm', import.meta.url).href), { baseOptions: { modelAssetPath: 'vendor/face_landmarker.task', delegate: 'CPU' }, runningMode: 'IMAGE', numFaces: 2 });
+    return FaceLandmarker.createFromOptions(await FilesetResolver.forVisionTasks(new URL('../vendor/wasm', import.meta.url).href), { baseOptions: { modelAssetPath: 'vendor/face_landmarker.task', delegate: 'CPU' }, runningMode: 'IMAGE', numFaces: 3 });
   })().catch((e) => { landmarker = undefined; throw e; });
   return landmarker;
 }
@@ -74,21 +75,49 @@ function samples(ph) {
   return out;
 }
 
+// Cổ tối hơn má quá xa thì điểm đang rơi vào tóc, áo cổ cao, hoặc ảnh lộn ngược
+function neckOff() { const { regions: g } = measure(samples(photo), whiteBalance(null)); return !!g?.neck && !!g.left && !!g.right && g.neck[0] < (g.left[0] + g.right[0]) / 2 - 30; }
+// Safari mở được ảnh HEIC bằng thẻ ảnh dù createImageBitmap từ chối, nên thử cả hai cách
+async function decode(blob) {
+  try { const b = await createImageBitmap(blob, { imageOrientation: 'from-image' }); return { image: b, W: b.width, H: b.height, close: () => b.close() }; } catch { /* thử cách sau */ }
+  const url = URL.createObjectURL(blob), image = new Image();
+  try { image.src = url; await image.decode(); return { image, W: image.naturalWidth, H: image.naturalHeight, close: () => URL.revokeObjectURL(url) }; } catch { URL.revokeObjectURL(url); throw new Error('This photo could not be opened. Please convert it to JPG or PNG.'); }
+}
 async function openPhoto(blob, item = {}) {
   photo = null; // ảnh mới hỏng thì không được đo bằng điểm của người trước
-  let bmp;
-  try { bmp = await createImageBitmap(blob, { imageOrientation: 'from-image' }); } catch { throw new Error('This photo could not be opened. Please convert it to JPG or PNG.'); }
-  const k = Math.min(1, MAX / Math.max(bmp.width, bmp.height)); canvas.width = Math.round(bmp.width * k); canvas.height = Math.round(bmp.height * k);
-  ctx.drawImage(bmp, 0, 0, canvas.width, canvas.height); bmp.close();
-  let faces;
-  try { faces = (await loadLandmarker()).detect(canvas).faceLandmarks; } catch (e) { console.error(e); throw new Error('The face detector could not be loaded. Check your connection and try again.'); }
-  if (!faces.length) throw new Error('No face was found. Please use a front-facing photo in good light.');
-  if (faces.length > 1) throw new Error('There is more than one person in this photo. Please use a photo of the client alone.');
-  const p = faces[0].map((q) => [q.x * canvas.width, q.y * canvas.height]), fw = Math.hypot(p[454][0] - p[234][0], p[454][1] - p[234][1]);
+  const bmp = await decode(blob); let { image, W, H } = bmp;
+  // rect tính theo ảnh gốc, có thể rộng hơn ảnh. Nền trắng để ảnh PNG trong suốt không thành nền đen.
+  const draw = (c, [x, y, w, h], size) => { const k = Math.min(1, size / Math.max(w, h)), t = c.getContext('2d', { willReadFrequently: true }); c.width = Math.round(w * k); c.height = Math.round(h * k); t.fillStyle = '#fff'; t.fillRect(0, 0, c.width, c.height); t.drawImage(image, -x * k, -y * k, W * k, H * k); return k; };
+  let finder;
+  try { finder = await loadLandmarker(); } catch (e) { console.error(e); throw new Error('The face detector could not be loaded. Check your connection and try again.'); }
+  const look = (c, [x, y], k) => finder.detect(c).faceLandmarks.map((f) => f.map((q) => [q.x * c.width / k + x, q.y * c.height / k + y]));
+  let faces = [], p, rect = [0, 0, W, H];
+  try {
+    const c = el('canvas');
+    for (const [i, group] of passes(W, H).entries()) {
+      for (const q of group) { faces.push(...look(c, q, draw(c, q, i ? 768 : MAX))); if (i > 1) await pause(); }
+      if (faces.length) break;
+    }
+    faces = distinct(faces);
+    if (!faces.length) throw new Error('No face was found. Please use a front-facing photo in good light.');
+    if (crowded(faces)) throw new Error('There is more than one person in this photo. Please use a photo of the client alone.');
+    p = faces[0]; const q = quarter(p);
+    if (q) { // máy ảnh không ghi chiều: tự xoay cho đầu hướng lên. Giới hạn cỡ vì iPhone không cho khung vẽ quá lớn
+      const s = Math.min(1, 4000 / Math.max(W, H)), [w, h] = q % 2 ? [H, W] : [W, H], up = Object.assign(el('canvas'), { width: Math.round(w * s), height: Math.round(h * s) }), t = up.getContext('2d');
+      t.translate(up.width / 2, up.height / 2); t.rotate(q * Math.PI / 2); t.drawImage(image, -W * s / 2, -H * s / 2, W * s, H * s);
+      p = p.map((a) => spin(a, q, W, H).map((v) => v * s)); image = up; W = up.width; H = up.height; rect = [0, 0, W, H];
+    }
+    if (cutOff(p, W, H)) throw new Error('Part of the face is cut off. Please use a photo that shows the forehead, mouth and neck.');
+    const near = closeUp(p, W, H, MAX); if (near) rect = near;
+    // Cắt gần hơn thì tìm lại một lần, để các mốc khớp với điểm ảnh gốc
+    const k = draw(canvas, rect, MAX); if (near || q) { const b = box(p), again = look(canvas, rect, k).find((q) => Math.hypot(box(q).x - b.x, box(q).y - b.y) < b.w * 0.5); if (again) p = again; }
+    p = p.map(([x, y]) => [(x - rect[0]) * k, (y - rect[1]) * k]);
+  } finally { bmp.close(); }
+  const fw = box(p).w;
   if (fw < 120) throw new Error('The face is a little small. Please use a closer photo.');
   const spots = spotsFrom(p, fw), hair = spots.find((s) => s.id === 'hair');
   try { const at = await hairSpot(canvas, p, hair.base, hair.r); if (at) { hair.base = at; hair.at = [at]; } } catch (e) { console.error(e); } // không có mô hình thì giữ điểm suy từ trục mặt
-  photo = { p, fw, spots, wb: null, label: (item.name || 'Client').replace(/\.[^.]+$/, ''), inbox: item.file || !item.name ? null : item.name };
+  photo = { p, fw, spots, wb: null, turned: turned(p), label: (item.name || 'Client').replace(/\.[^.]+$/, ''), inbox: item.file || !item.name ? null : item.name };
 }
 
 // ---- Điểm đo ----
@@ -118,7 +147,7 @@ canvas.addEventListener('click', (e) => {
   photo.paper = [x, y]; photo.wb = wb.error ? null : wb; say('paper-msg', wb.error || 'White paper sampled.', !!wb.error); drawPoints(); readings();
 });
 async function toMeasure(blob, item) {
-  await openPhoto(blob, item); say('paper-msg', ''); const who = adding || clientId ? null : personOf(item?.name); $('p-name').value = who?.name || ''; $('p-age').value = who?.age || ''; show('measure'); drawPoints(); readings();
+  await openPhoto(blob, item); const warn = photo.turned ? 'The face is turned to one side, so the cheeks may be lit unevenly. A front-facing photo is recommended.' : neckOff() ? 'The neck point is on hair or clothing. Please drag it onto the skin of the neck.' : ''; say('paper-msg', warn, !!warn); const who = adding || clientId ? null : personOf(item?.name); $('p-name').value = who?.name || ''; $('p-age').value = who?.age || ''; show('measure'); drawPoints(); readings();
 }
 
 // Cân trắng cả ảnh để màu da trên màn hình cùng chuẩn với mã màu của khăn.

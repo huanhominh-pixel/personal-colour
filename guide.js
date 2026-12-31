@@ -33,7 +33,7 @@ export function guideFor(id, level) {
     ['Trang sức', `${metal}. Cỡ ${level === 'high' ? 'nổi bật' : level === 'medium' ? 'vừa' : 'nhỏ, nét mảnh'} để theo kịp độ tương phản của nét mặt.`],
     ['Đá quý', warm ? (dark || soft ? 'Hổ phách, thạch anh khói, ngọc mắt hổ.' : 'San hô, ngọc lam, hoàng ngọc vàng.') : (dark || clear ? 'Sapphire, ruby lạnh, lục bảo.' : 'Aquamarine, thạch anh hồng, ngọc trai xám.')],
     ['Trang điểm', `Môi ${warm ? (soft ? 'hồng đất, cam đất dịu' : dark ? 'gạch, nâu đỏ' : 'san hô, hồng ấm') : (soft ? 'hồng khói, đỏ dâu dịu' : dark ? 'đỏ rượu lạnh, mận' : clear ? 'đỏ lạnh, hồng tươi' : 'hồng sen, hồng phấn')}. ${clear ? 'Lớp phủ trong, giữ mày và mi rõ nét.' : soft ? 'Lớp phủ lì mềm, viền tán mịn.' : 'Độ phủ vừa, chuyển sắc nhẹ.'}`],
-    ['Tóc', `${warm ? 'Nâu ấm, hạt dẻ, ánh đồng' : 'Nâu lạnh, nâu khói, đen'}. ${level === 'high' ? 'Giữ tóc đậm để giữ độ tương phản.' : 'Tránh đổi độ sáng tóc quá mạnh.'} Đo lại sau khi nhuộm.`],
+    ['Tóc', `${warm ? 'Nâu ấm, hạt dẻ, ánh đồng' : 'Nâu lạnh, nâu khói, đen'}. ${level === 'high' ? 'Nên để tóc đậm, giữ độ tương phản.' : 'Tránh đổi độ sáng tóc quá mạnh.'} Đo lại sau khi nhuộm.`],
     ['Kính', warm ? `Gọng vàng, đồi mồi hoặc ${dark || soft ? 'nâu đất' : 'nâu mật ong'}.` : `Gọng bạc, xám ${dark || clear ? 'than, đen' : 'khói, trong suốt'}.`],
     ['Túi và giày', `Lấy từ nền: ${names(s.base)}. Khóa ${warm ? 'vàng' : 'bạc'}.`],
     ['Đồng hồ', warm ? 'Vỏ vàng hoặc đồng, mặt kem, dây nâu.' : 'Vỏ thép hoặc bạc, mặt trắng hoặc xanh đậm, dây đen hoặc xám.'],
@@ -51,7 +51,7 @@ export function combosFor(id, level) {
     const gap = Math.abs(L(top) - L(base)), low = level === 'high' && gap < 40;
     // Khi món đậm nhất đã có trong cặp, cần thêm món sáng để tạo độ chênh
     const lightest = colorsOf(id).toSorted((a, b) => L(b) - L(a))[0], extra = [darkest, lightest].filter((x) => x.name !== top.name && x.name !== base.name).toSorted((a, b) => Math.max(...[top, base].map((x) => Math.abs(L(x) - L(b)))) - Math.max(...[top, base].map((x) => Math.abs(L(x) - L(a)))))[0];
-    return { top, base, gap, advice: low ? `Thêm một món ${L(extra) < 50 ? 'đậm' : 'sáng'}, ví dụ ${extra.name.toLowerCase().replaceAll(" ", "\u00a0")}, để đủ tương phản` : '' };
+    return { top, base, gap, advice: low ? `Thêm một món ${L(extra) < 50 ? 'đậm' : 'sáng'}, ví dụ ${extra.name.toLowerCase().replaceAll(" ", "\u00a0")}, để đủ tương phản.` : '' };
   });
 }
 

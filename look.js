@@ -45,6 +45,6 @@ export function makeupFor(id, m) {
     { name: 'Mắt', shades: eye, note: warm ? 'Nhũ vàng hoặc đồng. Tránh bạc và xám lạnh.' : 'Nhũ bạc hoặc ngọc trai. Tránh cam và đồng.' },
     { name: 'Kẻ mắt', shades: liner, note: clear ? 'Nét rõ để giữ độ tương phản.' : soft || s.at[1] > 0.5 ? 'Tránh đen tuyền, nét tán mềm.' : 'Nét mảnh, đậm dần về đuôi mắt.' },
     { name: 'Son môi', shades: lip, note: `${soft ? 'Lì mềm hoặc satin' : clear ? 'Bóng hoặc satin' : 'Satin'}. Tránh ${warm ? 'hồng tím và đỏ ánh lam' : 'cam và nâu vàng'}.` },
-    { name: 'Sơn móng', shades: [s.face[0], s.face[1], s.accent[0], s.base[0]].filter((x, i, a) => all.includes(x) && a.indexOf(x) === i), note: `Lấy thẳng từ bảng ${s.name} để tay và trang phục ăn nhau.` },
+    { name: 'Sơn móng', shades: [s.face[0], s.face[1], s.accent[0], s.base[0]].filter((x, i, a) => all.includes(x) && a.indexOf(x) === i), note: `Lấy thẳng từ bảng ${s.name} để màu móng hài hòa với trang phục.` },
   ];
 }

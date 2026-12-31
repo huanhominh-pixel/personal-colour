@@ -43,14 +43,14 @@ export function lightnessLadder(items, from, to, small = false) {
 
 // you: [ấm, sáng, trong]. marks: [{ name, at }], hai nhánh gần nhất.
 export function axes(you, marks, hex, small = false) {
-  let s = '';
+  let s = '', tags = ''; // nhãn vẽ sau cùng, để vạch không cắt qua chữ
   [['Cool', 'Warm'], ['Deep', 'Light'], ['Soft', 'Clear']].forEach(([lo, hi], i) => {
     const X = (t) => 70 + (t + 1) * 255, y = (small ? 70 : 44) + i * (small ? 122 : 74), near = Math.abs(marks[0].at[i] - marks[1].at[i]) < 0.45;
     s += `<path d="M70 ${y}H580M325 ${y - 4}V${y + 4}" stroke="#1c1c1c"/><text x="58" y="${y + 4}" text-anchor="end">${lo}</text><text x="592" y="${y + 4}">${hi}</text>`;
-    marks.forEach((m, k) => { const name = `${esc(m.name)} ${vn(m.at[i])}`, half = name.length * 5.6; if (small) { s += `<path d="M${X(m.at[i])} ${y - (k ? 39 : 14)}V${y + 8}" stroke="#1c1c1c"/><text class="s" x="${Math.max(half, Math.min(660 - half, X(m.at[i])))}" y="${y - (k ? 45 : 18)}" text-anchor="middle">${name}</text>`; return; } const left = m.at[i] < marks[1 - k].at[i] || (m.at[i] === marks[1 - k].at[i] && !k); s += `<path d="M${X(m.at[i])} ${y - 14}V${y + 8}" stroke="#1c1c1c"/><text class="s" x="${X(m.at[i]) + (near ? (left ? -4 : 4) : 0)}" y="${y - 19}" text-anchor="${near ? (left ? 'end' : 'start') : 'middle'}">${esc(m.name)} ${vn(m.at[i])}</text>`; });
+    marks.forEach((m, k) => { const name = `${esc(m.name)} ${vn(m.at[i])}`, half = name.length * 5.6; if (small) { s += `<path d="M${X(m.at[i])} ${y - (k ? 39 : 14)}V${y + 8}" stroke="#1c1c1c"/>`; tags += `<text class="s halo" x="${Math.max(half, Math.min(660 - half, X(m.at[i])))}" y="${y - (k ? 45 : 18)}" text-anchor="middle">${name}</text>`; return; } const left = m.at[i] < marks[1 - k].at[i] || (m.at[i] === marks[1 - k].at[i] && !k); s += `<path d="M${X(m.at[i])} ${y - 14}V${y + 8}" stroke="#1c1c1c"/><text class="s" x="${X(m.at[i]) + (near ? (left ? -4 : 4) : 0)}" y="${y - 19}" text-anchor="${near ? (left ? 'end' : 'start') : 'middle'}">${esc(m.name)} ${vn(m.at[i])}</text>`; });
     s += `<circle cx="${X(you[i])}" cy="${y}" r="8" fill="${hex}" stroke="#1c1c1c" stroke-width="1.5"/><text class="b" x="${X(you[i])}" y="${y + (small ? 30 : 24)}" text-anchor="middle">${vn(you[i], 2)}</text>`;
   });
-  return svg(`0 0 660 ${small ? 350 : 222}`, 'The client’s position on the three axes', s, small);
+  return svg(`0 0 660 ${small ? 350 : 222}`, 'The client’s position on the three axes', s + tags, small);
 }
 
 // rows: [{ name, d }], gần nhất đứng đầu.

@@ -13,7 +13,10 @@ import { seasonWheel, huePlane, lightnessLadder, axes, rankBars, paletteMap, ask
 
 export { el };
 const p = (textContent, className = 'quiet') => el('p', { className, textContent }), h2 = (text) => duo('h2', text), h3 = (textContent) => el('h3', { textContent });
-const small = () => matchMedia('(max-width: 599px)').matches;
+const small = () => { const w = document.getElementById('tab-body')?.clientWidth; return w ? w < 620 : innerWidth < 600; };
+// Chọn số cột cho hẹp, vừa, rộng sao cho hàng cuối trống ít ô nhất
+export const columns = (n) => [[4, 3], [6, 5, 7], [9, 8, 10, 7]].map((list) => list.map((c) => [c, (c - n % c) % c]).sort((a, b) => a[1] - b[1])[0][0]);
+const fit = (n) => columns(n).map((c, i) => `--c${i}:${c}`).join(';');
 const chart = (innerHTML) => el('div', { className: 'chart', innerHTML });
 const btn = (key, props, ...kids) => { const b = el('button', { type: 'button', ...props }, ...kids); b.dataset.k = key; return b; };
 const press = (b, on) => { b.setAttribute('aria-pressed', !!on); return b; };
@@ -41,7 +44,7 @@ export function renderTabs(root, act) {
     ['Conclusion', (c, a) => {
       const { checked } = a, todo = checked.findings.find((f) => f.status !== 'ok'), s = SEASONS[checked.primary], b = SEASONS[checked.secondary], [t1, t2, t3] = traitsOf(a.result);
       // Bấm một ô màu để mặc thử lên ảnh lớn
-      const wear = (list, tag, key) => el('div', { className: 'tiles tap' }, ...list.map((x) => press(btn(`${key}:${x.name}`, { disabled: !c.layer, onclick: () => act.stage({ ...x, side: tag }, c.stage.b) }, tint(x.hex), el('b', { textContent: x.name }), el('small', { textContent: x.hex })), c.stage?.a.hex === x.hex && c.stage.a.side === tag)));
+      const wear = (list, tag, key) => el('div', { className: 'tiles tap fit', style: fit(list.length) }, ...list.map((x) => press(btn(`${key}:${x.name}`, { disabled: !c.layer, onclick: () => act.stage({ ...x, side: tag }, c.stage.b) }, tint(x.hex), el('b', { textContent: x.name }), el('small', { textContent: x.hex })), c.stage?.a.hex === x.hex && c.stage.a.side === tag)));
       return [duo('h1', headline(checked, checked.confidence).replace(', ', ', |').replace(/^([^,|]+) ([^ ,|]+)$/, '$1 |$2')), p(summary(c.m, checked, c.tests), 'lead'),
         words([['Certainty', LEVEL_NAMES[checked.confidence]], ['Warm–cool', t1], ['Light–deep', t2], ['Clear–soft', t3]]),
         ...(['open', 'low'].includes(checked.confidence) ? near(c, checked, act) : []),
@@ -72,7 +75,7 @@ export function renderTabs(root, act) {
         chart(lightnessLadder(parts, 'Hair', 'Skin', small())), h3('How to use this in outfits'), p({ high: 'Keep the two main pieces more than 40 L* points apart. Choose statement jewellery.', medium: 'Keep the two main pieces about 25 to 40 L* points apart. Choose medium-sized jewellery.', low: 'Combine colours of similar lightness, less than 25 L* points apart. Choose fine, delicate jewellery.' }[k.level]), p('If the client changes to a lighter or darker hair colour, measure this section again.')];
     }],
     ['Drapes', (c, a) => {
-      const out = [h2('Ten colour pairs, |on the same face'), p('Select a pair to place it on the large photo, then switch between the two colours. The face is unchanged, with white balance applied only when the photo includes white paper. On-screen colours differ from real fabric, so use this to choose drapes, then test them in daylight.')];
+      const out = [h2('Ten colour pairs, |on the same face'), p('Select a pair to place it on the large photo, then switch between the two colours. The face is unchanged, with white balance applied only when the photo includes white paper.'), p('On-screen colours differ from real fabric, so use this to choose drapes, then test them in daylight.')];
       if (!c.layer) return [...out, p(c.layerError || 'Separating the garment from the photo. The first time may take a few seconds.', 'msg')];
       for (const x of AXES) out.push(h3(`${x.a} or ${x.b.toLowerCase()}`), p(askFor(x.id)), el('div', { className: 'pairs' }, ...x.pairs.map((q) => {
         const on = c.stage?.a.hex === q.a.hex && c.stage?.b.hex === q.b.hex, rate = el('div', { className: 'rate' }); rate.setAttribute('role', 'group'); rate.setAttribute('aria-label', `Score the pair ${q.a.name} and ${q.b.name}`);
@@ -97,7 +100,7 @@ export function renderTabs(root, act) {
         full && !WEB && h3('Styling advice'), full && !WEB && (said ? advice(said, all) : el('div', {}, p('AI Personal Colour writes the advice from measurements and answers, without receiving the photo or the client’s name.'), act.codeField(), el('div', { className: 'btns' }, btn('advise', { className: 'btn', textContent: c.advising ? 'Writing' : 'Write the advice', disabled: c.advising, onclick: act.advise })), p(c.adviceMsg || '', 'msg'))),
         h3(`Nine categories for ${SEASONS[id].name}`), el('ul', { className: 'groups' }, ...guideFor(id, k.level).map(([t, v]) => el('li', {}, el('b', { textContent: t }), el('span', { textContent: v })))),
         h3('Three pairings'), el('div', { className: 'combos' }, ...combosFor(id, k.level).map((x) => el('div', {}, el('div', {}, el('span', { style: `background:${x.base.hex}` }), el('span', { style: `background:${x.top.hex}` })), `${x.top.name}, ${x.base.name.toLowerCase()}. ${vn(x.gap, 0)} L* points apart. ${x.advice}`))),
-        h3('Portable colour card'), p('Tap a colour to fill the screen, then hold it beside an item in the shop.'), el('div', { className: 'sw wide', style: 'margin-top:12px' }, ...all.map((x, n) => btn(`card:${n}`, { textContent: x.name, style: `background:${x.hex};color:${ink(x.hex)}`, onclick: () => act.full(all, n) })))];
+        h3('Portable colour card'), p('Tap a colour to fill the screen, then hold it beside an item in the shop.'), el('div', { className: 'sw wide fit', style: `margin-top:12px;${fit(all.length)}` }, ...all.map((x, n) => btn(`card:${n}`, { textContent: x.name, style: `background:${x.hex};color:${ink(x.hex)}`, onclick: () => act.full(all, n) })))];
     }],
     ['Checks', (c, a) => {
       const { checked } = a, bad = checked.findings.filter((f) => f.status !== 'ok'), list = [...bad, ...checked.findings.filter((f) => f.status === 'ok')], cases = sensitivity(c.m, c.tests);
@@ -124,6 +127,7 @@ export function renderTabs(root, act) {
 
   const buttons = TABS.map(([name], i) => { const b = btn(`tab:${i}`, { textContent: name, onclick: () => go(i) }); b.id = `tab-${i}`; b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', 'tab-body'); return b; });
   bar.append(...buttons); root.replaceChildren(bar, body);
+  let narrow = small(); new ResizeObserver(() => { if (body.clientWidth && small() !== narrow && root.contains(body)) { narrow = !narrow; update(); } }).observe(body);
   bar.onkeydown = (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); go((now + d + TABS.length) % TABS.length, true); } };
 
   function update() {
