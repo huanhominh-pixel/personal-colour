@@ -112,10 +112,10 @@ function readings() {
 canvas.addEventListener('click', (e) => {
   if (!photo) return;
   const b = canvas.getBoundingClientRect(), x = (e.clientX - b.left) * canvas.width / b.width, y = (e.clientY - b.top) * canvas.height / b.height, wb = whiteBalance(patch(x, y, Math.max(8, canvas.width * 0.012)));
-  photo.paper = [x, y]; photo.wb = wb.error ? null : wb; say('paper-msg', wb.error || 'Đã lấy mẫu giấy trắng.', !!wb.error); $('paper-ok').disabled = !!wb.error; drawPoints(); readings();
+  photo.paper = [x, y]; photo.wb = wb.error ? null : wb; say('paper-msg', wb.error || 'Đã lấy mẫu giấy trắng.', !!wb.error); drawPoints(); readings();
 });
 async function toMeasure(blob, item) {
-  await openPhoto(blob, item); $('paper-ok').disabled = true; say('paper-msg', ''); const who = adding || clientId ? null : personOf(item?.name); $('p-name').value = who?.name || ''; $('p-age').value = who?.age || ''; show('measure'); drawPoints(); readings();
+  await openPhoto(blob, item); say('paper-msg', ''); const who = adding || clientId ? null : personOf(item?.name); $('p-name').value = who?.name || ''; $('p-age').value = who?.age || ''; show('measure'); drawPoints(); readings();
 }
 
 // Cân trắng cả ảnh để màu da trên màn hình cùng chuẩn với mã màu của khăn.
@@ -143,17 +143,15 @@ async function measured(wb) {
   prepareDrape(c.source, c.p).then((layer) => { c.layer = layer; }).catch((e) => { console.error(e); c.layerError = 'Không tách được trang phục trong ảnh này. Các phần khác vẫn dùng được.'; }).finally(() => { if (c === cur) { drawStage(); tabs.update(); } });
   if (local || code) review();
 }
-$('paper-ok').onclick = () => measured(photo.wb);
-$('paper-skip').onclick = () => measured(whiteBalance(null));
+$('paper-ok').onclick = () => measured(photo.wb || whiteBalance(null));
 $('measure-back').onclick = () => { photo = null; if (adding) { adding = false; show('result'); } else show('start'); };
 async function saveMeasure({ L, a, b, eyeL, wb, warnings }) {
-  const buttons = [$('paper-ok'), $('paper-skip')], was = buttons.map((x) => x.disabled);
-  buttons.forEach((x) => { x.disabled = true; }); say('paper-msg', 'Đang lưu số đo.');
+  $('paper-ok').disabled = true; say('paper-msg', 'Đang lưu số đo.');
   try {
     const res = await fetch(`/api/expert/clients/${clientId}/measure`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ L, a, b, eyeL, wb, warnings }) });
     if (!res.ok) return say('paper-msg', (await res.json()).error, true);
     photo = null; ctx.clearRect(0, 0, canvas.width, canvas.height); show('saved');
-  } catch { say('paper-msg', 'Không kết nối được máy chủ. Hãy thử lại.', true); } finally { buttons.forEach((x, i) => { x.disabled = was[i]; }); }
+  } catch { say('paper-msg', 'Không kết nối được máy chủ. Hãy thử lại.', true); } finally { $('paper-ok').disabled = false; }
 }
 
 // ---- Ảnh lớn: ảnh gốc, màu A, màu B trên cùng một khung hình ----
@@ -238,6 +236,8 @@ async function auto(blob, item) {
 const agreed = () => { if (clientId || $('agree').checked) return true; say('photo-msg', 'Đánh dấu xác nhận đồng ý của khách trước khi mở ảnh.', true); $('agree').focus(); return false; };
 const gate = (job) => async (blob, item) => { if (!agreed()) throw new Error('Cần xác nhận đồng ý của khách trước.'); $('drop').classList.add('busy'); say('photo-msg', 'Đang tìm khuôn mặt. Lần đầu có thể mất vài giây.'); try { const r = await job(blob, item); say('photo-msg', ''); return r; } catch (e) { say('photo-msg', e.message, true); throw e; } finally { $('drop').classList.remove('busy'); } };
 let queue;
+// Đang ở màn chọn ảnh mà bấm Bắt đầu phân tích: mở ảnh đang chờ, chưa có ảnh thì mở hộp chọn ảnh
+function begin() { if (!agreed() || queue?.start()) return; say('photo-msg', 'Hãy chọn một ảnh chân dung để bắt đầu.'); $('library').click(); }
 const take = (files) => { if (files.length && agreed()) { if (adding || clientId) gate(toMeasure)(files[0], { file: files[0], name: files[0].name }).catch(() => {}); else queue.add(files); } };
 for (const id of ['selfie', 'library']) { $(id).addEventListener('click', (e) => { if (!agreed()) e.preventDefault(); }); $(id).addEventListener('change', (e) => { const f = [...e.target.files]; e.target.value = ''; take(f); }); }
 $('agree').onchange = () => say('photo-msg', '');
@@ -247,7 +247,7 @@ addEventListener('drop', (e) => { if (!$('drop').hidden) take([...e.dataTransfer
 $('other').onclick = () => { cur = photo = null; adding = false; resetExport(); $('agree').checked = false; thumbs = new Map(); $('library').multiple = true; show('start'); queue.refresh(); };
 keepLines(document.body);
 renderHome($('home'), palette, home);
-$('nav').onclick = (e) => { const go = e.target.closest('[data-go]')?.dataset.go; if (!go) return; if (go === 'start') return home(); if (go.startsWith('p:')) return palette(go.slice(2)); if ($('app').dataset.view !== 'home') show('home'); if (go !== 'home') $(go).scrollIntoView({ behavior: 'smooth' }); };
+$('nav').onclick = (e) => { const go = e.target.closest('[data-go]')?.dataset.go; if (!go) return; if (go === 'start') return $('app').dataset.view === 'start' ? begin() : home(); if (go.startsWith('p:')) return palette(go.slice(2)); if ($('app').dataset.view !== 'home') show('home'); if (go !== 'home') $(go).scrollIntoView({ behavior: 'smooth' }); };
 $('saved-again').onclick = () => show('start');
 $('saved-back').onclick = () => { location.href = `chuyen-gia#/khach/${clientId}`; };
 setupInstall({ buttons: [$('install'), $('install-home')], hint: $('install-hint'), update: $('update') });

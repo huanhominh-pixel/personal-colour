@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; base-uri 'self'; form-action 'none'">
 <meta name="ban" content="web">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
@@ -22,6 +22,7 @@
 <header class="nav" id="nav">
   <button type="button" class="brand" data-go="home">Personal <em>Colour</em></button>
   <nav aria-label="Chính"><button type="button" data-go="cach-hoat-dong">Cách hoạt động</button><button type="button" data-go="p:">Mùa màu</button><button type="button" data-go="p:bang">Bảng màu</button><button type="button" data-go="p:so-sanh">So sánh</button><button type="button" data-go="p:sao">Người nổi tiếng</button><button type="button" data-go="hoi-dap">Hỏi đáp</button></nav>
+  <a class="lang" href="en/" hreflang="en" lang="en">English</a>
   <button type="button" class="btn small" data-go="start">Bắt đầu phân tích</button>
 </header>
 <p id="install-hint" class="get" role="status" hidden></p>
@@ -70,12 +71,13 @@
     </section>
 
     <section data-view="measure" hidden>
-      <h1 tabindex="-1" class="mid"><span class="run">Chạm vào giấy trắng,</span> <em>rồi kiểm tra điểm đo</em></h1>
+      <h1 tabindex="-1" class="mid"><span class="run">Kiểm tra điểm đo</span> <em>rồi phân tích</em></h1>
+      <p class="quiet">Nếu ảnh có giấy trắng, hãy chạm vào tờ giấy để cân màu. Ảnh không có giấy trắng vẫn phân tích được, với độ chắc thấp hơn.</p>
       <p class="quiet">Kéo từng điểm ra khỏi vệt sáng, bóng tóc hoặc phấn má. Dùng phím mũi tên để dời chính xác.</p>
       <div class="person" id="person"><label class="field"><span>Họ tên khách</span><input id="p-name" maxlength="60" autocomplete="off"></label><label class="field"><span>Tuổi</span><input id="p-age" inputmode="numeric" maxlength="3" autocomplete="off"></label></div>
       <p id="paper-msg" class="msg" role="status"></p>
       <div id="readings"></div>
-      <div class="btns"><button class="btn" id="paper-ok" disabled>Phân tích với giấy trắng</button><button class="btn line" id="paper-skip">Ảnh không có giấy trắng</button></div>
+      <div class="btns"><button class="btn" id="paper-ok">Phân tích</button></div>
       <button class="link" id="measure-back">Chọn ảnh khác</button>
     </section>
 

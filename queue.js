@@ -22,8 +22,8 @@ export function setupQueue(root, { local, open, auto }) {
   const about = (it) => { const size = it.file ? it.file.size : it.size; return `${(it.name.split('.').pop() || '').toUpperCase()}${size ? `, ${(size / 1e6).toFixed(1).replace('.', ',')} MB` : ''}`; };
   function draw() {
     const failed = (x) => bad.has(key(x)) || x.status === 'unsupported', every = [...dropped, ...folder], items = every.filter((x) => !failed(x)), skipped = every.filter((x) => failed(x) && !bad.get(key(x))), fresh = folder.filter((x) => x.status === 'new' && !failed(x) && personOf(x.name));
-    const row = (it) => el('li', {}, thumb(it), el('div', {}, el('b', { textContent: it.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ') }), el('small', { textContent: about(it) }), el('small', { className: 'state', textContent: notes.get(key(it)) || it.hint || (it.status === 'done' ? 'Đã có báo cáo' : it.file || personOf(it.name) ? 'Chờ phân tích' : 'Bấm Mở ảnh để ghi họ tên và tuổi') })),
-      it.status === 'unsupported' ? '' : el('button', { className: 'btn small line', textContent: 'Mở ảnh', disabled: busy, onclick: () => guarded(() => one(it, open)) }));
+    const row = (it) => el('li', {}, thumb(it), el('div', {}, el('b', { textContent: it.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ') }), el('small', { textContent: about(it) }), el('small', { className: 'state', textContent: notes.get(key(it)) || it.hint || (it.status === 'done' ? 'Đã có báo cáo' : it.ok ? 'Đã mở' : it.file || personOf(it.name) ? 'Chờ phân tích' : 'Bấm Phân tích để ghi họ tên và tuổi') })),
+      it.status === 'unsupported' ? '' : el('button', { className: 'btn small line', textContent: 'Phân tích', disabled: busy, onclick: () => guarded(() => one(it, open)) }));
     root.replaceChildren(...(items.length ? [el('h3', { textContent: `Ảnh chân dung đã nhận, ${items.length} ảnh` })] : []),
       ...(local && !items.length ? [el('p', { className: 'quiet', textContent: 'Đặt ảnh vào thư mục khach-hang/anh-vao rồi bấm Đọc lại thư mục, hoặc kéo ảnh vào khung bên cạnh.' })] : []),
       ...(items.length ? [el('ul', { className: 'items' }, ...items.map(row))] : []),
@@ -31,12 +31,20 @@ export function setupQueue(root, { local, open, auto }) {
       ...(local ? [el('div', { className: 'btns' }, ...(fresh.length ? [el('button', { className: 'btn small', disabled: busy, textContent: `Phân tích và lưu báo cáo ${fresh.length} ảnh mới`, onclick: () => guarded(async () => { for (const it of fresh) { say(it, 'Đang phân tích'); await one(it, auto); } const keep = new Map(notes); await refresh(); for (const [k, v] of keep) notes.set(k, v); }) })] : []),
         el('button', { className: 'btn small line', disabled: busy, textContent: 'Đọc lại thư mục', onclick: refresh }))] : []));
   }
+  // Mở ảnh dùng được đầu tiên. Ảnh hỏng ở giữa danh sách thì bỏ qua và ghi ở cuối danh sách.
+  const openFirst = (list) => guarded(async () => { const miss = []; for (const it of list) { if (await one(it, open)) { for (const x of miss) bad.set(key(x), false); break; } miss.push(it); } });
   refresh();
   return {
     refresh,
     add(files) {
       const list = [...files].map((file) => ({ file, name: file.name, time: file.lastModified, status: 'new' })); dropped = [...list, ...dropped]; draw();
-      if (list.length === 1) guarded(() => one(list[0], open));
+      openFirst(list);
+    },
+    // Nút Bắt đầu phân tích: trả về false khi chưa có ảnh nào để mở
+    start() {
+      const ready = [...dropped, ...folder].filter((x) => !bad.has(key(x)) && x.status !== 'unsupported'), wait = ready.filter((x) => !x.ok && x.status !== 'done');
+      if (!ready.length) return false;
+      openFirst(wait.length ? wait : ready); return true;
     },
   };
 }

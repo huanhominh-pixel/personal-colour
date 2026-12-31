@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; base-uri 'self'; form-action 'none'">
+<meta name="ban" content="web">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<base href="../">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fbf4f1">
+<title>Personal Colour</title>
+<link rel="manifest" href="en/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="icons/icon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-180.png">
+<meta name="apple-mobile-web-app-title" content="Personal Colour">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="studio.css">
+</head>
+<body>
+<header class="nav" id="nav">
+  <button type="button" class="brand" data-go="home">Personal <em>Colour</em></button>
+  <nav aria-label="Main"><button type="button" data-go="cach-hoat-dong">How it works</button><button type="button" data-go="p:">Seasons</button><button type="button" data-go="p:bang">Palettes</button><button type="button" data-go="p:so-sanh">Compare</button><button type="button" data-go="p:sao">Celebrities</button><button type="button" data-go="hoi-dap">FAQ</button></nav>
+  <a class="lang" href="./" hreflang="vi" lang="vi">Tiếng Việt</a>
+  <button type="button" class="btn small" data-go="start">Start analysis</button>
+</header>
+<p id="install-hint" class="get" role="status" hidden></p>
+<div class="app" id="app" data-view="home">
+  <aside class="stage" id="stage" aria-label="Client photo">
+    <div class="drop" id="drop">
+      <p class="big"><span class="run">Place a portrait</span> <em>here</em></p>
+      <p>Front-facing, bare face, JPG or PNG. Drag and drop one or more photos.</p>
+      <label class="check"><input type="checkbox" id="agree"><span>The client is 18 or over and has agreed to the use of the photo.</span></label>
+      <div class="btns">
+        <label class="btn file"><input type="file" id="library" accept="image/*" multiple>Choose photo</label>
+        <label class="btn line file"><input type="file" id="selfie" accept="image/*" capture="user">Take photo</label>
+      </div>
+      <p id="photo-msg" class="msg" role="status"></p>
+    </div>
+    <div class="photo" id="photo" hidden><div class="frame"><canvas id="canvas" aria-label="Client photo. Tap the white paper to balance the colour."></canvas><div id="points"></div></div></div>
+    <canvas id="view" hidden aria-label="Drapes on the client’s photo"></canvas>
+    <div class="under" id="under" hidden role="group" aria-label="Compare colours on the same face"></div>
+  </aside>
+
+  <main class="panel">
+    <header class="top"><b>Personal Colour</b><span id="who"></span><div class="tools"><button class="btn small line" id="install" hidden>Install app</button><button class="btn small line" id="update" hidden>Update</button><button class="btn small line" id="other" hidden>Another client</button><button class="btn small" id="export" hidden>Export report</button></div></header>
+    <p id="export-msg" class="msg" role="status"></p>
+
+    <section data-view="start">
+      <h1 tabindex="-1"><span class="run">Start with</span> <em>a single photo.</em></h1>
+      <p class="lead">Measure skin colour from a photo, compare it with twelve sub-seasons, try colours on the garment in the photo and export a report for expert assessment.</p>
+      <h2 class="small-head"><span class="run">Which photos</span> <em>do you need?</em></h2>
+      <ol class="need">
+        <li><b>Front-facing portrait</b><small>Required, one photo</small><p>From the top of the head to the chest, looking straight ahead, bare face, no glasses. Hair clear of the forehead and cheeks. A plain top in a light or medium colour, so colours can be tried on it.</p></li>
+        <li><b>White paper beside the face</b><small>Recommended, in the same photo</small><p>Hold a sheet of plain, non-glossy white paper beside the cheek. The app uses it to correct the colour of the light.</p></li>
+        <li><b>Two repeat photos</b><small>Recommended, for verification</small><p>Same spot, same light, two more shots. If all three photos give the same sub-season, the result is stable.</p></li>
+      </ol>
+      <dl class="spec">
+        <div><dt>Lighting</dt><dd>Daylight, beside a window, both sides of the face evenly lit</dd></div>
+        <div><dt>Format</dt><dd>JPG or PNG. Convert iPhone HEIC photos to JPG</dd></div>
+        <div><dt>File name</dt><dd>The client’s name and age, for example: Nguyen Thu Lan, 32 years.jpg</dd></div>
+        <div><dt>Do not use</dt><dd>Group photos, photos with beauty filters, side views or covered faces</dd></div>
+      </dl>
+      <div id="queue"></div>
+      <h3 class="last">Photos never leave your device</h3>
+      <div class="privacy">
+        <p class="quiet">Skin colour is measured on the device you are using.</p>
+        <p class="quiet">The client’s photo, name, age and measurements are not sent anywhere.</p>
+      </div>
+    </section>
+
+    <section data-view="measure" hidden>
+      <h1 tabindex="-1" class="mid"><span class="run">Check the measuring points,</span> <em>then analyse</em></h1>
+      <p class="quiet">If the photo includes white paper, tap it to balance the colour. A photo without white paper can still be analysed, with less certainty.</p>
+      <p class="quiet">Drag each point away from highlights, hair shadows or blush. Use the arrow keys for fine adjustment.</p>
+      <div class="person" id="person"><label class="field"><span>Client name</span><input id="p-name" maxlength="60" autocomplete="off"></label><label class="field"><span>Age</span><input id="p-age" inputmode="numeric" maxlength="3" autocomplete="off"></label></div>
+      <p id="paper-msg" class="msg" role="status"></p>
+      <div id="readings"></div>
+      <div class="btns"><button class="btn" id="paper-ok">Analyse</button></div>
+      <button class="link" id="measure-back">Choose another photo</button>
+    </section>
+
+    <section data-view="saved" hidden>
+      <h1 tabindex="-1" class="mid">Measurements saved to the client record</h1>
+      <p class="quiet">The app’s result appears only after the expert completes the drape record, so neither influences the other. Take three photos of each client to see whether the app gives a stable result.</p>
+      <div class="btns"><button class="btn" id="saved-again">Take another photo</button><button class="btn line" id="saved-back">Back to the client record</button></div>
+    </section>
+
+    <div data-view="home" id="home" hidden></div>
+    <div data-view="palettes" id="palettes" hidden></div>
+    <div data-view="result" id="result" hidden></div>
+    <noscript>This page needs JavaScript to measure colour on your device.</noscript>
+  </main>
+</div>
+<p class="credit" lang="en">Design by William Ho</p>
+<dialog id="full" aria-label="Enlarged colour"><p id="full-name"></p><div><button class="btn small line" id="full-prev">Previous colour</button><button class="btn small line" id="full-next">Next colour</button><button class="btn small" id="full-close">Close</button></div></dialog>
+<script type="module" src="en/app.js"></script>
+</body>
+</html>

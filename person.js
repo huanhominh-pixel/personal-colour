@@ -9,6 +9,6 @@ export function checkPerson(name, age) {
 }
 // "Nguyen Thu Lan, 32 tuoi 2.jpg" cho ra tên và tuổi, để phân tích cả thư mục mà không phải gõ lại
 export function personOf(file) {
-  const m = String(file ?? '').normalize('NFC').match(/^(.+?)[\s,_-]+(\d{2,3})[\s_-]*(?:tuổi|tuoi)(?![\p{L}])/iu); if (!m) return null;
+  const m = String(file ?? '').normalize('NFC').match(/^(.+?)[\s,_-]+(\d{2,3})[\s_-]*(?:tuổi|tuoi|years?|yo)(?![\p{L}])/iu); if (!m) return null;
   const p = checkPerson(m[1].replace(/[_-]+/g, ' ').replace(/[\s,]+$/, ''), m[2]); return p.error ? null : p;
 }
