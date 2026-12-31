@@ -1,0 +1,14 @@
+// Họ tên và tuổi in trên báo cáo. Hai thông tin này chỉ nằm trên máy, không gửi cho AI.
+export const MIN_AGE = 18;
+export function checkPerson(name, age) {
+  const n = String(name ?? '').replace(/\s+/g, ' ').trim(), a = /^\d{1,3}$/.test(String(age ?? '').trim()) ? Number(age) : NaN;
+  if (!n) return { field: 'name', error: 'Hãy ghi họ tên khách để in lên báo cáo.' };
+  if (!(a >= 1 && a <= 110)) return { field: 'age', error: 'Hãy ghi tuổi của khách bằng số.' };
+  if (a < MIN_AGE) return { field: 'age', error: `Ứng dụng chỉ dùng cho khách từ ${MIN_AGE} tuổi trở lên.` };
+  return { name: n, age: a };
+}
+// "Nguyen Thu Lan, 32 tuoi 2.jpg" cho ra tên và tuổi, để phân tích cả thư mục mà không phải gõ lại
+export function personOf(file) {
+  const m = String(file ?? '').normalize('NFC').match(/^(.+?)[\s,_-]+(\d{2,3})[\s_-]*(?:tuổi|tuoi)(?![\p{L}])/iu); if (!m) return null;
+  const p = checkPerson(m[1].replace(/[_-]+/g, ' ').replace(/[\s,]+$/, ''), m[2]); return p.error ? null : p;
+}

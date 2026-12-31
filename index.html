@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; base-uri 'none'; form-action 'none'">
+<meta name="ban" content="web">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fbf4f1">
+<title>Personal Colour</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-180.png">
+<meta name="apple-mobile-web-app-title" content="Personal Colour">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="studio.css">
+</head>
+<body>
+<header class="nav" id="nav">
+  <button type="button" class="brand" data-go="home">Personal <em>Colour</em></button>
+  <nav aria-label="Chính"><button type="button" data-go="cach-hoat-dong">Cách hoạt động</button><button type="button" data-go="p:">Mùa màu</button><button type="button" data-go="p:bang">Bảng màu</button><button type="button" data-go="p:so-sanh">So sánh</button><button type="button" data-go="p:sao">Người nổi tiếng</button><button type="button" data-go="hoi-dap">Hỏi đáp</button></nav>
+  <button type="button" class="btn small" data-go="start">Bắt đầu phân tích</button>
+</header>
+<p id="install-hint" class="get" role="status" hidden></p>
+<div class="app" id="app" data-view="home">
+  <aside class="stage" id="stage" aria-label="Ảnh của khách">
+    <div class="drop" id="drop">
+      <p class="big"><span class="run">Đặt ảnh chân dung</span> <em>vào đây</em></p>
+      <p>Ảnh chính diện, mặt mộc, JPG hoặc PNG. Kéo thả một hay nhiều ảnh.</p>
+      <label class="check"><input type="checkbox" id="agree"><span>Khách từ 18 tuổi trở lên và đã đồng ý cho dùng ảnh.</span></label>
+      <div class="btns">
+        <label class="btn file"><input type="file" id="library" accept="image/*" multiple>Chọn ảnh</label>
+        <label class="btn line file"><input type="file" id="selfie" accept="image/*" capture="user">Chụp ảnh</label>
+      </div>
+      <p id="photo-msg" class="msg" role="status"></p>
+    </div>
+    <div class="photo" id="photo" hidden><div class="frame"><canvas id="canvas" aria-label="Ảnh của khách. Chạm vào giấy trắng để cân màu."></canvas><div id="points"></div></div></div>
+    <canvas id="view" hidden aria-label="Khăn thử trên ảnh khách"></canvas>
+    <div class="under" id="under" hidden role="group" aria-label="So màu trên cùng một gương mặt"></div>
+  </aside>
+
+  <main class="panel">
+    <header class="top"><b>Personal Colour</b><span id="who"></span><div class="tools"><button class="btn small line" id="install" hidden>Cài ứng dụng</button><button class="btn small line" id="update" hidden>Cập nhật</button><button class="btn small line" id="other" hidden>Khách khác</button><button class="btn small" id="export" hidden>Xuất báo cáo</button></div></header>
+    <p id="export-msg" class="msg" role="status"></p>
+
+    <section data-view="start">
+      <h1 tabindex="-1"><span class="run">Bắt đầu với</span> <em>một tấm ảnh.</em></h1>
+      <p class="lead">Đo màu da từ ảnh, so trên mười hai nhánh, thử màu trên chính trang phục trong ảnh và xuất báo cáo để chuyên gia thẩm định.</p>
+      <h2 class="small-head"><span class="run">Cần những</span> <em>ảnh nào?</em></h2>
+      <ol class="need">
+        <li><b>Ảnh chân dung chính diện</b><small>Bắt buộc, một ảnh</small><p>Từ đỉnh đầu đến ngực, nhìn thẳng, mặt mộc, tháo kính. Tóc vén khỏi trán và má. Áo trơn, màu sáng hoặc vừa, để thử màu ngay trên áo.</p></li>
+        <li><b>Có tờ giấy trắng cạnh mặt</b><small>Nên có, ngay trong ảnh trên</small><p>Cầm một tờ giấy in trắng, không bóng, cạnh má. Ứng dụng dựa vào tờ giấy để cân lại màu ánh sáng.</p></li>
+        <li><b>Hai ảnh chụp lặp lại</b><small>Nên có, để kiểm chứng</small><p>Cùng chỗ đứng, cùng ánh sáng, chụp thêm hai lần. Nếu cả ba ảnh ra cùng một nhánh thì kết quả ổn định.</p></li>
+      </ol>
+      <dl class="spec">
+        <div><dt>Ánh sáng</dt><dd>Ban ngày, cạnh cửa sổ, hai bên mặt sáng đều</dd></div>
+        <div><dt>Định dạng</dt><dd>JPG hoặc PNG. Ảnh HEIC của iPhone cần đổi sang JPG</dd></div>
+        <div><dt>Tên tệp</dt><dd>Họ tên và tuổi của khách, ví dụ: Nguyen Thu Lan, 32 tuoi.jpg</dd></div>
+        <div><dt>Không dùng</dt><dd>Ảnh nhiều người, ảnh qua bộ lọc làm đẹp, ảnh chụp nghiêng hoặc bị che mặt</dd></div>
+      </dl>
+      <div id="queue"></div>
+      <h3>Ảnh không rời khỏi máy của bạn</h3>
+      <div class="privacy">
+        <p class="quiet">Màu da được đo ngay trên thiết bị đang dùng.</p>
+        <p class="quiet">Ảnh, họ tên, tuổi và số đo của khách không được gửi đi đâu.</p>
+      </div>
+    </section>
+
+    <section data-view="measure" hidden>
+      <h1 tabindex="-1" class="mid"><span class="run">Chạm vào giấy trắng,</span> <em>rồi kiểm tra điểm đo</em></h1>
+      <p class="quiet">Kéo từng điểm ra khỏi vệt sáng, bóng tóc hoặc phấn má. Dùng phím mũi tên để dời chính xác.</p>
+      <div class="person" id="person"><label class="field"><span>Họ tên khách</span><input id="p-name" maxlength="60" autocomplete="off"></label><label class="field"><span>Tuổi</span><input id="p-age" inputmode="numeric" maxlength="3" autocomplete="off"></label></div>
+      <p id="paper-msg" class="msg" role="status"></p>
+      <div id="readings"></div>
+      <div class="btns"><button class="btn" id="paper-ok" disabled>Phân tích với giấy trắng</button><button class="btn line" id="paper-skip">Ảnh không có giấy trắng</button></div>
+      <button class="link" id="measure-back">Chọn ảnh khác</button>
+    </section>
+
+    <section data-view="saved" hidden>
+      <h1 tabindex="-1" class="mid">Đã lưu số đo vào hồ sơ</h1>
+      <p class="quiet">Kết quả của máy chỉ hiện sau khi chuyên gia chốt phiếu thử vải, để hai bên không ảnh hưởng nhau. Nên chụp ba lần cho mỗi khách để biết máy có cho kết quả ổn định không.</p>
+      <div class="btns"><button class="btn" id="saved-again">Chụp thêm lần nữa</button><button class="btn line" id="saved-back">Về hồ sơ khách</button></div>
+    </section>
+
+    <div data-view="home" id="home" hidden></div>
+    <div data-view="palettes" id="palettes" hidden></div>
+    <div data-view="result" id="result" hidden></div>
+    <noscript>Trang này cần JavaScript để đo màu trên máy của bạn.</noscript>
+  </main>
+</div>
+<p class="credit" lang="en">Design by William Ho</p>
+<dialog id="full" aria-label="Màu phóng lớn"><p id="full-name"></p><div><button class="btn small line" id="full-prev">Màu trước</button><button class="btn small line" id="full-next">Màu sau</button><button class="btn small" id="full-close">Đóng</button></div></dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>
