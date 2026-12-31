@@ -20,7 +20,6 @@ const FAQ = [
   ['How accurate is the result?', 'No accuracy figure has been validated yet, so the app does not publish one. Every result states its level of certainty, and an expert draping session is the deciding step.'],
   ['How should I take the photo?', 'Bare face, looking straight ahead, beside a window in daylight, with beauty filters off. Hold a sheet of white paper beside your face so the app can correct the colour.'],
   ['Where does my photo go?', WEB ? 'The photo stays on this device. The trial version does not send photos, measurements or names anywhere.' : 'The photo stays on this device. AI Personal Colour receives only measurements and answers, never the photo or name.'],
-  ['Is there a fee?', 'No. The app is for research and helps women find the colours that enhance their natural beauty.'],
 ];
 
 export function renderHome(root, open, start) {
@@ -36,7 +35,7 @@ export function renderHome(root, open, start) {
   pick(0);
   root.replaceChildren(
     el('div', { className: 'hero' }, el('div', {}, el('h1', { tabIndex: -1 }, el('strong', { textContent: 'Your colours' }), el('span', { textContent: 'from a single photo.' })),
-      p('Twelve colours to wear, lipstick and blush shades that suit your skin, four outfits on your own photo, and the colours to keep away from your face.', 'lead'), el('div', { className: 'btns' }, go('Start analysis'), el('button', { type: 'button', id: 'install-home', className: 'btn line', hidden: true, textContent: 'Install' })), p('Free, for research use.', 'small')), el('img', { src: 'anh/mo-dau.jpg', alt: 'Woman in a cream blazer with a red flower' })),
+      p('Twelve colours to wear, lipstick and blush shades that suit your skin, four outfits on your own photo, and the colours to keep away from your face.', 'lead'), el('div', { className: 'btns' }, go('Start analysis'), el('button', { type: 'button', id: 'install-home', className: 'btn line', hidden: true, textContent: 'Install' }))), el('img', { src: 'anh/mo-dau.jpg', alt: 'Woman in a cream blazer with a red flower' })),
     el('section', { id: 'cach-hoat-dong', className: 'mid-head' }, tag('From photo to palette'), duo('h2', 'How |it works.'), el('div', { className: 'how' }, el('div', { className: 'scan' }, el('img', { src: 'anh/do-mau.jpg', alt: 'Portrait with six colour measuring points', loading: 'lazy' }), ...DOTS.map(([n, x, y]) => { // Chấm nhỏ trên mặt, đường dẫn mảnh, nhãn nằm ngoài lề để không che gương mặt
       const left = x < 50, line = el('span', { className: left ? 'lead-l' : 'lead-r', textContent: n }); line.style.top = y + '%'; line.style.setProperty('--x', (left ? x : 100 - x) + '%'); return line; })), el('ol', { className: 'steps' }, ...steps))),
     el('section', { className: 'mid-head' }, tag('What you receive'), duo('h2', 'Inside |the report.'), p('Choose a section to see what the report contains.', 'lead'), el('div', { className: 'inside' }, el('div', { className: 'sheet' }, img), el('div', {}, bar, pane))),

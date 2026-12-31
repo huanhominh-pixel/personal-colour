@@ -20,7 +20,6 @@ const FAQ = [
   ['Kết quả chính xác đến đâu?', 'Chưa có con số chính xác được kiểm chứng, nên ứng dụng không công bố tỷ lệ. Mỗi kết quả ghi rõ độ chắc, và khăn thử của chuyên gia là bước chốt.'],
   ['Nên chụp ảnh thế nào?', 'Mặt mộc, nhìn thẳng, cạnh cửa sổ ban ngày, tắt bộ lọc làm đẹp. Đặt một tờ giấy trắng cạnh mặt để ứng dụng cân lại màu.'],
   ['Ảnh của tôi đi đâu?', WEB ? 'Ảnh ở lại trên máy này. Bản dùng thử không gửi ảnh, số đo hay tên đi đâu.' : 'Ảnh ở lại trên máy này. AI Personal Colour chỉ nhận số đo và câu trả lời, không nhận ảnh hay tên.'],
-  ['Có mất phí không?', 'Không. Ứng dụng dùng để nghiên cứu và giúp phụ nữ tìm màu tôn nét đẹp của mình.'],
 ];
 
 export function renderHome(root, open, start) {
@@ -36,7 +35,7 @@ export function renderHome(root, open, start) {
   pick(0);
   root.replaceChildren(
     el('div', { className: 'hero' }, el('div', {}, el('h1', { tabIndex: -1 }, el('strong', { textContent: 'Sắc màu của bạn' }), el('span', { textContent: 'từ một tấm ảnh.' })),
-      p('Mười hai màu nên mặc, màu son và má hồng hợp da, bốn bộ phối trên chính ảnh của bạn và những màu nên để xa mặt.', 'lead'), el('div', { className: 'btns' }, go('Bắt đầu phân tích'), el('button', { type: 'button', id: 'install-home', className: 'btn line', hidden: true, textContent: 'Cài lên máy' })), p('Miễn phí, dùng cho nghiên cứu.', 'small')), el('img', { src: 'anh/mo-dau.jpg', alt: 'Người phụ nữ mặc vest màu kem, cài hoa đỏ' })),
+      p('Mười hai màu nên mặc, màu son và má hồng hợp da, bốn bộ phối trên chính ảnh của bạn và những màu nên để xa mặt.', 'lead'), el('div', { className: 'btns' }, go('Bắt đầu phân tích'), el('button', { type: 'button', id: 'install-home', className: 'btn line', hidden: true, textContent: 'Cài lên máy' }))), el('img', { src: 'anh/mo-dau.jpg', alt: 'Người phụ nữ mặc vest màu kem, cài hoa đỏ' })),
     el('section', { id: 'cach-hoat-dong', className: 'mid-head' }, tag('Từ ảnh đến bảng màu'), duo('h2', 'Cách |hoạt động.'), el('div', { className: 'how' }, el('div', { className: 'scan' }, el('img', { src: 'anh/do-mau.jpg', alt: 'Ảnh chân dung với sáu điểm đo màu', loading: 'lazy' }), ...DOTS.map(([n, x, y]) => { // Chấm nhỏ trên mặt, đường dẫn mảnh, nhãn nằm ngoài lề để không che gương mặt
       const left = x < 50, line = el('span', { className: left ? 'lead-l' : 'lead-r', textContent: n }); line.style.top = y + '%'; line.style.setProperty('--x', (left ? x : 100 - x) + '%'); return line; })), el('ol', { className: 'steps' }, ...steps))),
     el('section', { className: 'mid-head' }, tag('Bạn nhận được gì'), duo('h2', 'Bên trong |báo cáo.'), p('Chọn từng phần để xem báo cáo có gì.', 'lead'), el('div', { className: 'inside' }, el('div', { className: 'sheet' }, img), el('div', {}, bar, pane))),

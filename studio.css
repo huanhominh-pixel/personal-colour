@@ -266,3 +266,4 @@ footer { margin-top: 90px; padding: 32px 0; border-top: 1px solid var(--n7); dis
 
 .lang { margin-left: auto; padding: 12px 4px; font-size: 15px; font-weight: 500; color: var(--rose); text-decoration: none; white-space: nowrap; } .lang:hover { text-decoration: underline; text-underline-offset: 7px; }
 @media (max-width: 420px) { .nav { gap: 0 8px; } .brand { font-size: 18px; } .lang { font-size: 13.5px; } .nav .btn { padding: 8px 11px; font-size: 13.5px; } }
+.faq { grid-template-columns: 1fr; max-width: 820px; margin-inline: auto; }
