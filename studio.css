@@ -217,7 +217,7 @@ footer { margin-top: 90px; padding: 32px 0; border-top: 1px solid var(--n7); dis
 .nav .btn { margin: 0; }
 
 /* Tiêu đề: mỗi cụm đậm hoặc nhạt là một khối liền, chung một hàng khi đủ chỗ */
-.run, :is(h1, h2, h3, .big) > em { display: inline-block; } h1, h2, .big { text-wrap: wrap; } p, li, dd, small { text-wrap: pretty; }
+.run, :is(h1, h2, h3, .big) > em { display: inline-block; } h1, h2, .big { text-wrap: wrap; } h3, p, li, dd, dt, small, td, figcaption, summary, label span { text-wrap: balance; }
 .app[data-view=result] h1 { font-size: clamp(30px, 3.5vw, 54px); } .app:is([data-view=result], [data-view=measure], [data-view=saved]) h2 { font-size: clamp(21px, 1.9vw, 28px); max-width: none; } .app[data-view=start] h1 { font-size: clamp(30px, 3.3vw, 50px); } .big { font-size: clamp(24px, 2.1vw, 32px); }
 #home h2, #palettes h1, #palettes h2 { max-width: none; }
 .hero strong { margin: 0 0 .16em -.42em; padding: .04em .42em .1em; }
@@ -253,6 +253,13 @@ footer { margin-top: 90px; padding: 32px 0; border-top: 1px solid var(--n7); dis
 
 /* Tên và tuổi in trên báo cáo */
 .person { display: grid; grid-template-columns: minmax(0, 1fr) 110px; gap: 16px; margin: 24px 0; max-width: 34em; } .person .field { margin: 0; }
-.privacy { display: grid; gap: 6px; max-width: 42em; } .privacy p { text-wrap: pretty; }
+.privacy { display: grid; gap: 6px; max-width: 42em; } .privacy + p { margin-top: 18px; }
 .stars .star > button { width: 100%; } .face { border-radius: 16px; } .stars .add { margin-top: 8px; } .stars .add .btn { padding: 8px 16px; text-align: center; } .credit-in { display: grid; gap: 8px; margin-top: 8px; justify-items: start; } .credit-in input { width: 100%; min-height: 44px; padding: 8px 12px; border: 1px solid var(--n4); border-radius: 10px; background: var(--n95); font-size: 16px; }
 .get { max-width: 1160px; margin: 14px auto 0; padding: 14px 22px; border-radius: 14px; background: rgb(201 116 136 / .13); color: var(--n2); } @media (max-width: 1200px) { .get { margin-inline: 18px; } }
+@media (min-width: 961px) {
+  .app[data-view=start] { min-height: calc(100dvh - 68px - 40px); }
+  .app[data-view=start] .panel { display: flex; flex-direction: column; padding-bottom: 28px; } .app[data-view=start] section[data-view=start] { flex: 1; display: flex; flex-direction: column; }
+  .app[data-view=start] .last { margin-top: auto; padding-top: 72px; }
+  .app[data-view=start] ~ .credit { text-align: left; padding-left: calc(max(340px, 41vw) + clamp(20px, 4.5vw, 72px)); }
+}
+#queue:not(:empty) { margin-top: 22px; }

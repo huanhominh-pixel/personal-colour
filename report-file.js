@@ -5,6 +5,7 @@ import { TUNING } from './color.js';
 import { EVIDENCE } from './evidence.js';
 import { nearStyle } from './palettes.js';
 import { LEVEL_NAMES, CASE_NAMES, LIMITS } from './check.js';
+import { bindHtml } from './lines.js';
 import { hueOf, chromaOf, itaOf, itaGroup, deltaE, labOfHex, hexOfLab, ranking, sensitivity, vn } from './indices.js';
 import { contrastOf, toneOf, hairLab, guideFor, combosFor, headline, summary } from './guide.js';
 import { faceColors, traitsOf, labWords, outfitsFor, makeupFor } from './look.js';
@@ -18,7 +19,7 @@ body{margin:0;background:#f0e0d9;color:var(--ink);font:400 13.5px/1.55 Manrope,"
 .page:last-child{break-after:auto}
 h1,h2,h3,p,dl,dd,table,figure{margin:0}
 h1,h2{font-family:"Noto Serif",Georgia,serif}em{font-weight:300;font-style:normal}h1{font-weight:700;font-size:36px;line-height:1.14;letter-spacing:-.025em;}
-h2{font-weight:700;font-size:21.5px;line-height:1.3;letter-spacing:-.02em}h1>*,h2>*{display:inline-block}p{text-wrap:pretty}
+h2{font-weight:700;font-size:21.5px;line-height:1.3;letter-spacing:-.02em}h1>*,h2>*{display:inline-block}h3,p,li,dd,td,small,figcaption,.sw span{text-wrap:balance}
 h3{font-weight:600;font-size:14.5px;margin:24px 0 8px}
 h2+p{margin-top:10px}p{max-width:44em}.soft{color:var(--soft)}b,.tag{font-weight:600}
 .src{table-layout:fixed}.src th:nth-child(1){width:25%}.src th:nth-child(2){width:15%}.src td,.src th{padding-top:4px;padding-bottom:4px;font-size:11px;line-height:1.35}td.b{font-weight:600}
@@ -108,7 +109,7 @@ export function buildReport({ label, age, date, photo, images = {}, drapes = {},
   <p>${a.name} trải từ L* ${vn(Math.min(...ls), 0)} đến ${vn(Math.max(...ls), 0)}. Hướng màu: ${a.look}.</p><div class="chart">${paletteMap(pa, pb, m.L)}</div>
   <h3>${b.name}, dùng để so</h3>${swatches(pb)}<h3>${a.name}, thẻ màu mang theo. Chuyên gia chấm sau khi thử</h3>${table(['Màu', '', 'Toàn thân', 'Một món', 'Điểm nhấn'], pa.colors.map((x) => [`<i ${fill(x.hex)}></i>`, `${esc(x.name)} <span class="soft">${x.hex}</span>`, ...Array(3).fill('<span class="box"></span>')]), 'card dense')}`);
 
-  const combo = (x) => `<div class="combo"><div><span ${fill(x.base.hex)}></span><span ${fill(x.top.hex)}></span></div><p>${esc(x.top.name)}, ${esc(lower(x.base.name))}<br><span class="soft">Chênh ${vn(x.gap, 0)} bậc sáng. ${esc(x.advice)}</span></p></div>`;
+  const combo = (x) => `<div class="combo"><div><span ${fill(x.base.hex)}></span><span ${fill(x.top.hex)}></span></div><p>${esc(x.top.name)}, ${esc(lower(x.base.name))}</p><p class="soft">Chênh ${vn(x.gap, 0)} bậc sáng. ${esc(x.advice)}</p></div>`;
   page('Cách ứng dụng là quy ước nghề', `<h2>${low ? `${low === 3 ? 'Cả ba' : low === 2 ? 'Hai trong ba' : 'Một trong ba'} cặp phối cần thêm một món, để đủ tương phản cao` : `Ba cặp phối, theo mức tương phản ${c.name} của khách`}</h2>
   <div class="combos" style="margin-top:16px">${combos.map(combo).join('')}</div>
   <h3>Ứng dụng theo nhóm</h3>${table(null, guideFor(checked.primary, c.level).map(([k, v]) => [[k, 'tag'], esc(v)]), 'dense')}
@@ -117,7 +118,7 @@ export function buildReport({ label, age, date, photo, images = {}, drapes = {},
 
   const fits = outfitsFor(checked.primary).map((o) => `<div>${images[o.near.hex] ? `<img src="${esc(images[o.near.hex])}" alt="Khách với màu ${esc(o.near.name)}">` : `<i class="none" style="background:${o.near.hex}"></i>`}<div class="strip">${[o.main, o.near, o.accent].map((x) => `<i style="background:${x.hex}"></i>`).join('')}</div><b>${o.name}</b>${esc(o.near.name)}, nền ${esc(lower(o.main.name))}, nhấn ${esc(lower(o.accent.name))}</div>`).join('');
   page(`${worn ? 'Màu áo được đổi trên chính ảnh của khách' : 'Áo trong ảnh không đổi màu được nên màu hiện thành ô phẳng'}. Trang điểm là quy ước nghề, thử trên da trước khi mua`, `<h2>Bốn bộ phối theo dịp, kèm bản đồ trang điểm</h2><div class="fits">${fits}</div>
-  <h3>Bản đồ trang điểm</h3>${makeupFor(checked.primary, m).map((r) => `<div class="mk"><div><b>${r.name}</b><p>${esc(r.note)}</p></div><div class="sw">${r.shades.map((x) => `<div><i ${fill(x.hex)}></i><span>${esc(x.name)} ${x.hex}</span></div>`).join('')}</div></div>`).join('')}`);
+  <h3>Bản đồ trang điểm</h3>${makeupFor(checked.primary, m).map((r) => `<div class="mk"><div><b>${r.name}</b><p>${esc(r.note)}</p></div><div class="sw">${r.shades.map((x) => `<div><i ${fill(x.hex)}></i><span>${esc(x.name)}<br>${x.hex}</span></div>`).join('')}</div></div>`).join('')}`);
 
   const issues = checked.issues || [];
   page(reviewed ? 'AI Personal Colour chỉ nhận số đo, không nhận ảnh, và chỉ có thể giữ hoặc hạ độ chắc' : 'Chưa qua bước rà soát của AI Personal Colour', `<h2>${todo.length ? `Ứng dụng tự kiểm tra ${checked.findings.length} điểm, giữ lại ${todo.length} nghi vấn` : `${checked.findings.length} phép kiểm tra đều đạt`}</h2>
@@ -129,5 +130,5 @@ export function buildReport({ label, age, date, photo, images = {}, drapes = {},
   page('Dẫn chứng đọc từ tóm tắt công bố của từng nghiên cứu', `<h2>Mỗi kết luận dựa vào đâu, và chưa chứng minh được gì</h2><div style="margin-top:12px">${table(['Kết luận', 'Mức dẫn chứng', 'Nguồn và giới hạn'], Object.values(EVIDENCE).map((e) => [esc(e.claim), [e.grade, 'b'], src(e)]), 'dense src')}</div>`);
 
   const faces = String(font || '').replace(/</g, '');
-  return `<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Báo cáo Personal Colour, ${esc(label)}</title><style>${faces}${CSS}</style></head><body>${pages.join('').replace(/<h2>(.*?)<\/h2>/g, (_, t) => `<h2>${two(t)}</h2>`)}</body></html>`;
+  return `<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Báo cáo Personal Colour, ${esc(label)}</title><style>${faces}${CSS}</style></head><body>${bindHtml(pages.join('')).replace(/<h2>(.*?)<\/h2>/g, (_, t) => `<h2>${two(t)}</h2>`)}</body></html>`;
 }

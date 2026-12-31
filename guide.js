@@ -51,7 +51,7 @@ export function combosFor(id, level) {
     const gap = Math.abs(L(top) - L(base)), low = level === 'high' && gap < 40;
     // Khi món đậm nhất đã có trong cặp, cần thêm món sáng để tạo độ chênh
     const lightest = colorsOf(id).toSorted((a, b) => L(b) - L(a))[0], extra = [darkest, lightest].filter((x) => x.name !== top.name && x.name !== base.name).toSorted((a, b) => Math.max(...[top, base].map((x) => Math.abs(L(x) - L(b)))) - Math.max(...[top, base].map((x) => Math.abs(L(x) - L(a)))))[0];
-    return { top, base, gap, advice: low ? `Thêm một món ${L(extra) < 50 ? 'đậm' : 'sáng'}, ví dụ ${extra.name.toLowerCase()}, để đủ tương phản` : '' };
+    return { top, base, gap, advice: low ? `Thêm một món ${L(extra) < 50 ? 'đậm' : 'sáng'}, ví dụ ${extra.name.toLowerCase().replaceAll(" ", "\u00a0")}, để đủ tương phản` : '' };
   });
 }
 

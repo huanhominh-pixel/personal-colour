@@ -43,6 +43,6 @@ export function renderHome(root, open, start) {
     el('section', { className: 'mid-head' }, tag('Thư viện màu'), duo('h2', 'Bảng màu |theo mùa.'), el('div', { className: 'cards' }, ...['ha_diu', 'thu_diu', 'xuan_sang', 'dong_sau', 'xuan_am', 'dong_trong'].map((id) => card(id, open))), el('div', { className: 'btns' }, el('button', { type: 'button', className: 'btn line', textContent: 'Xem đủ mười hai nhánh', onclick: () => open('bang') }))),
     el('section', { id: 'hoi-dap', className: 'mid-head' }, tag('Hỏi đáp'), duo('h2', 'Câu hỏi |thường gặp.'), el('div', { className: 'faq' }, ...FAQ.map(([q, a]) => el('details', {}, el('summary', { textContent: q }), p(a))))),
     el('section', {}, el('div', { className: 'act' }, el('div', {}, duo('h2', 'Bắt đầu với |một tấm ảnh.'), p('Ảnh ở lại trên máy của bạn.')), go('Bắt đầu phân tích'))),
-    el('footer', {}, el('b', { textContent: 'Personal Colour' }), !WEB && el('p', {}, el('a', { href: 'chuyen-gia', textContent: 'Sổ hồ sơ khách hàng' })), p('Ảnh: Aiony Haust và Jake Nackos trên Unsplash. Báo cáo mẫu dùng ảnh của Jake Nackos.')),
+    el('footer', {}, el('b', { textContent: 'Personal Colour' })),
   );
 }

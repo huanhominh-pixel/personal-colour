@@ -13,6 +13,7 @@ import { renderHome } from './home.js';
 import { setupInstall } from './install.js';
 import { makeReport, deliver, share, saveToFolder, pause } from './export.js';
 import { WEB } from './dom.js';
+import { keepLines } from './lines.js';
 import { checkPerson, personOf } from './person.js';
 
 const $ = (id) => document.getElementById(id);
@@ -244,6 +245,7 @@ for (const t of ['dragenter', 'dragover']) addEventListener(t, (e) => { e.preven
 for (const t of ['dragleave', 'drop']) addEventListener(t, (e) => { e.preventDefault(); if (t === 'drop' || !e.relatedTarget) $('drop').classList.remove('over'); });
 addEventListener('drop', (e) => { if (!$('drop').hidden) take([...e.dataTransfer.files]); });
 $('other').onclick = () => { cur = photo = null; adding = false; resetExport(); $('agree').checked = false; thumbs = new Map(); $('library').multiple = true; show('start'); queue.refresh(); };
+keepLines(document.body);
 renderHome($('home'), palette, home);
 $('nav').onclick = (e) => { const go = e.target.closest('[data-go]')?.dataset.go; if (!go) return; if (go === 'start') return home(); if (go.startsWith('p:')) return palette(go.slice(2)); if ($('app').dataset.view !== 'home') show('home'); if (go !== 'home') $(go).scrollIntoView({ behavior: 'smooth' }); };
 $('saved-again').onclick = () => show('start');
