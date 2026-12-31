@@ -1,5 +1,5 @@
 // Lưu sẵn mã, font và mô hình để dùng khi mất mạng. Không bao giờ lưu API, khu vực chuyên gia hay ảnh khách.
-const VERSION = '945c722a6542'; // máy chủ điền theo nội dung các file dưới đây
+const VERSION = '6dc9e5363e2b'; // máy chủ điền theo nội dung các file dưới đây
 const NAME = 'pc-' + VERSION, BASE = new URL('./', self.location.href || self.location.origin).pathname; // trang có thể nằm ở thư mục con
 const FILES = [
   "/", "/fonts.css", "/studio.css", "/manifest.webmanifest", "/icons/icon-192.png",

@@ -29,7 +29,8 @@ li p { color: var(--soft); font-size: 15px; line-height: 1.45; text-wrap: balanc
 .tip svg { position: absolute; bottom: 9px; left: var(--at); width: 28px; height: 28px; margin-left: -14px; stroke-width: 2.4; }
 .tip::after { content: ""; position: absolute; bottom: -8.5px; left: var(--at); width: 15px; height: 15px; margin-left: -7.5px; background: #fffaf7; border: solid #cf9aa5; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); } [data-tip=lines] { --at: 24%; } [data-tip=dots] { --at: 91%; } [data-tip=share] { --at: 50%; }
 [data-tip] main { padding-bottom: 150px; } .tip.nudge svg { animation: nudge .5s 3; } @keyframes nudge { 50% { transform: translateY(8px); } } @media (prefers-reduced-motion: reduce) { .tip.nudge svg { animation: none; } }
-.use { margin-top: 26px; text-align: center; } .use .btn { max-width: 340px; margin: 0 auto; } .use p { margin: 14px auto 0; max-width: 24em; color: var(--soft); font-size: 15px; text-wrap: balance; }
+.use #install:not([hidden]) ~ p { display: none; }
+.use { margin-top: 26px; text-align: center; } .use .btn { max-width: 340px; margin: 0 auto; } .use #install:not([hidden]) + .btn { margin-top: 12px; background: transparent; border-color: var(--line); color: var(--ink); } .use p { margin: 14px auto 0; max-width: 24em; color: var(--soft); font-size: 15px; text-wrap: balance; }
 .round { width: 52px; height: 52px; border-radius: 50%; justify-content: center; }
 .row { gap: 12px; min-height: 48px; padding: 8px 16px; border-radius: 14px; font-size: 15px; line-height: 1.3; }
 .row strong { color: var(--deep); font-weight: 600; padding-left: 12px; border-left: 1px solid var(--line); white-space: nowrap; }
@@ -38,7 +39,6 @@ svg { width: 24px; height: 24px; flex: none; fill: none; stroke: var(--deep); st
 .round svg path[d*=".01"] { stroke-width: 3.4; }
 .btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 54px; margin-top: 18px; padding: 12px 22px; border: 1px solid transparent; border-radius: 99px; background: var(--deep); color: #fff; font: 600 17px/1.3 Manrope, "Segoe UI", sans-serif; text-decoration: none; cursor: pointer; }
 .btn.line { background: transparent; border-color: var(--line); color: var(--ink); font-size: 16px; }
-#direct p { margin-top: 14px; color: var(--soft); text-align: center; }
 .qr img { display: block; width: 260px; max-width: 100%; height: auto; margin: 18px auto 14px; border-radius: 18px; }
 .qr { text-align: center; }
 .done { background: #f3dcdc; text-align: center; }
@@ -48,7 +48,7 @@ nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 22px; marg
 :focus-visible { outline: 3px solid var(--deep); outline-offset: 3px; }
 
 /* Mỗi máy chỉ thấy phần của mình. Máy tính thấy mã QR và cả hai cách. */
-.inside, .v, .link[id], [data-kind=desktop] #direct { display: none; }
+.inside, .v, .link[id] { display: none; }
 [data-kind=iphone] :is(.qr, .android), [data-kind=android] :is(.qr, .iphone), [data-kind=inside] .ways { display: none; }
 [data-kind=inside] .inside { display: block; }
 [data-kind=iphone] #to-android, [data-kind=android] #to-iphone, [data-kind=desktop] #print { display: inline-block; }
@@ -65,7 +65,7 @@ nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 22px; marg
 @media (max-width: 400px) { .row { gap: 9px; padding: 8px 12px; font-size: 14px; white-space: nowrap; } .row strong { padding-left: 9px; } }
 @media print {
   @page { size: A4; margin: 12mm; }
-  html, body { background: #fff; } body { font-size: 12px; } main, [data-kind=desktop] main { max-width: none; padding: 0; } nav, .btn, .use, #direct { display: none !important; }
+  html, body { background: #fff; } body { font-size: 12px; } main, [data-kind=desktop] main { max-width: none; padding: 0; } nav, .btn, .use { display: none !important; }
   .logo { width: 56px; height: 56px; margin-bottom: 8px; box-shadow: none; } [data-kind=desktop] h1 { font-size: 30px; }
   [data-kind=desktop] .ways { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; margin-top: 6mm; } [data-kind=desktop] .ways .card { margin: 0; padding: 5mm; break-inside: avoid; } [data-kind=desktop] .qr { grid-column: 1 / -1; }
   .qr img { width: 58mm; margin: 1mm auto; } li { padding: 5px 0; } main { zoom: .88; } li p { font-size: 12px; } .pic { margin-top: 5px; } .round { width: 38px; height: 38px; } .row { min-height: 38px; padding: 4px 12px; font-size: 12px; } .note { margin-top: 4mm; font-size: 12px; } body { min-height: 0; } .tip { display: none !important; } .phone svg { width: 40mm; }

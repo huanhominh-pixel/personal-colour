@@ -24,12 +24,12 @@ function setup() {
     try { await navigator.clipboard.writeText(url); } catch { const t = Object.assign(document.createElement('textarea'), { value: url }); document.body.append(t); t.select(); document.execCommand('copy'); t.remove(); }
     $('copy').textContent = 'Đã sao chép, hãy dán vào trình duyệt';
   };
-  const finish = () => { $('done').hidden = false; delete body.dataset.tip; $('direct').hidden = true; };
+  const finish = () => { $('done').hidden = false; delete body.dataset.tip; $('install').hidden = true; };
   if (matchMedia('(display-mode: standalone)').matches || navigator.standalone === true) finish();
   let ask = null;
-  addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); ask = e; $('direct').hidden = false; });
+  addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); ask = e; $('install').hidden = false; });
   addEventListener('appinstalled', finish);
-  $('install').onclick = async () => { const e = ask; if (!e) return; ask = null; await e.prompt(); if ((await e.userChoice).outcome !== 'accepted') $('direct').hidden = true; };
+  $('install').onclick = async () => { const e = ask; if (!e) return; ask = null; await e.prompt(); if ((await e.userChoice).outcome !== 'accepted') $('install').hidden = true; };
   // Tải sẵn ứng dụng để cài xong là dùng được cả khi mất mạng
   if (d.kind === 'android' && 'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch((e) => console.error(e));
 }

@@ -161,7 +161,8 @@ async function saveMeasure({ L, a, b, eyeL, wb, warnings }) {
 function drawStage() {
   const v = $('view'), { a, b } = cur.stage;
   if (cur.layer) { v.width = 900; drawDrape(v, cur.layer, slot === 'o' ? null : cur.stage[slot].hex); } else { v.width = cur.source.width; v.height = cur.source.height; v.getContext('2d').drawImage(cur.source, 0, 0); }
-  const one = (id, top, sub, hex) => { const x = el('button', { type: 'button', disabled: !cur.layer, onclick: () => { slot = id; drawStage(); } }, hex ? el('i', { style: `background:${hex}` }) : '', el('span', {}, el('b', { textContent: top }), sub)); x.setAttribute('aria-pressed', slot === id); x.dataset.k = id; return x; };
+  const tone = [cur.m.regions.left || cur.m.regions.right, cur.m.features?.lip, cur.m.features?.hair].filter(Boolean).map(hexOfLab), face = `linear-gradient(90deg, ${tone.map((h, i) => `${h} ${i * 100 / tone.length}% ${(i + 1) * 100 / tone.length}%`).join(', ')})`;
+  const one = (id, top, sub, hex) => { const x = el('button', { type: 'button', disabled: !cur.layer, onclick: () => { slot = id; drawStage(); } }, el('i', { style: `background:${hex || face}` }), el('span', {}, el('b', { textContent: top }), sub)); x.setAttribute('aria-pressed', slot === id); x.dataset.k = id; return x; };
   const k = $('under').contains(document.activeElement) && document.activeElement.dataset.k;
   $('under').replaceChildren(one('o', 'Original photo', cur.layer ? 'Comparison' : 'Separating the garment'), one('a', a.name, a.side, a.hex), one('b', b.name, b.side, b.hex), ...(cur.layer && !cur.layer.usable ? [el('p', { className: 'note', textContent: `${cur.layer.reason} Colours are shown as a flat panel below the neck. To try them on the garment, use a photo with a plain, lighter top.` })] : []));
   if (k) $('under').querySelector(`[data-k="${k}"]`)?.focus({ preventScroll: true });

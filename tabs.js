@@ -13,6 +13,7 @@ import { seasonWheel, huePlane, lightnessLadder, axes, rankBars, paletteMap, ask
 
 export { el };
 const p = (textContent, className = 'quiet') => el('p', { className, textContent }), h2 = (text) => duo('h2', text), h3 = (textContent) => el('h3', { textContent });
+const small = () => matchMedia('(max-width: 599px)').matches;
 const chart = (innerHTML) => el('div', { className: 'chart', innerHTML });
 const btn = (key, props, ...kids) => { const b = el('button', { type: 'button', ...props }, ...kids); b.dataset.k = key; return b; };
 const press = (b, on) => { b.setAttribute('aria-pressed', !!on); return b; };
@@ -57,18 +58,18 @@ export function renderTabs(root, act) {
       const rank = ranking(c.m, c.tests), far = ['ấm lạnh', 'sáng sâu', 'trong dịu'].map((n, i) => [n, Math.abs(s[0].at[i] - s[1].at[i])]).sort((x, y) => y[1] - x[1])[0][0];
       return [h2(`Trục ${far} |phân biệt ${s[0].name} và ${s[1].name}`), p('Ba con số đo từ da quyết định phần lớn kết luận.'),
         el('div', { className: 'lab' }, ...labWords(c.m).map((x) => el('div', {}, el('span', { textContent: x.axis }), el('b', { textContent: x.word }), el('p', { textContent: x.text }), el('small', { textContent: `Đo được ${x.value}` })))),
-        h3('Vị trí trên vòng mười hai nhánh'), p('Chấm càng to, nhánh càng gần số đo.'), el('div', { className: 'wheel chart', innerHTML: seasonWheel(rank) }),
+        h3('Vị trí trên vòng mười hai nhánh'), p('Chấm càng to, nhánh càng gần số đo.'), el('div', { className: 'wheel chart', innerHTML: seasonWheel(rank, small()) }),
         h3('Vị trí trên ba trục'), p('Chấm tròn là khách. Vạch đứng là vị trí quy ước của hai nhánh gần nhất.'),
-        chart(axes([result.warmth, result.light, result.clarity], s, hexOfLab([c.m.L, c.m.a, c.m.b]))),
-        h3('Khoảng cách tới mười hai nhánh'), p('Thanh càng ngắn, nhánh càng gần số đo.'), chart(rankBars(rank.map((x) => ({ name: SEASONS[x.id].name, d: x.d })))),
-        h3('Sắc da theo từng vùng'), chart(huePlane(list)), h3('Số đo gốc'),
+        chart(axes([result.warmth, result.light, result.clarity], s, hexOfLab([c.m.L, c.m.a, c.m.b]), small())),
+        h3('Khoảng cách tới mười hai nhánh'), p('Thanh càng ngắn, nhánh càng gần số đo.'), chart(rankBars(rank.map((x) => ({ name: SEASONS[x.id].name, d: x.d })), small())),
+        h3('Sắc da theo từng vùng'), chart(huePlane(list, small())), h3('Số đo gốc'),
         table(['Vùng', 'L*', 'a*', 'b*', 'Góc sắc', 'ITA', 'Nhóm ITA'], list.map((x) => [el('span', {}, tint(x.hex), x.name), ...x.lab.map((v) => vn(v)), vn(hueOf(x.lab)) + '°', vn(itaOf(x.lab), 0) + '°', itaGroup(itaOf(x.lab))]))];
     }],
     ['Tương phản', (c) => {
       const k = contrastOf(c.m, c.tests), f = c.m.features || {}, skin = [c.m.L, c.m.a, c.m.b], hair = hairLab(c.m, c.tests);
       const parts = [['Tóc', hair], ['Mắt', f.eye || [c.m.eyeL, 0, 0]], ['Mày', f.brow], ['Môi', f.lip], ['Da', skin]].filter(([, v]) => v).map(([name, v]) => ({ name, L: v[0], hex: hexOfLab(v) }));
       return [h2(`Da chênh ${vn(k.gap, 0)} bậc sáng, |tương phản ${k.name}`), p('Mỗi mẫu đặt đúng độ sáng L* của nó. Theo quy ước nghề, khoảng cách càng rộng thì gương mặt càng chịu được phối sáng tối mạnh.'),
-        chart(lightnessLadder(parts, 'Tóc', 'Da')), h3('Cách dùng khi phối'), p({ high: 'Chênh độ sáng trên 40 bậc giữa hai món chính. Trang sức cỡ nổi bật.', medium: 'Chênh độ sáng khoảng 25 đến 40 bậc giữa hai món chính. Trang sức cỡ vừa.', low: 'Phối các màu gần nhau về độ sáng, chênh dưới 25 bậc. Trang sức nhỏ, nét mảnh.' }[k.level]), p('Khách nhuộm tóc sang độ sáng khác thì đo lại phần này.')];
+        chart(lightnessLadder(parts, 'Tóc', 'Da', small())), h3('Cách dùng khi phối'), p({ high: 'Chênh độ sáng trên 40 bậc giữa hai món chính. Trang sức cỡ nổi bật.', medium: 'Chênh độ sáng khoảng 25 đến 40 bậc giữa hai món chính. Trang sức cỡ vừa.', low: 'Phối các màu gần nhau về độ sáng, chênh dưới 25 bậc. Trang sức nhỏ, nét mảnh.' }[k.level]), p('Khách nhuộm tóc sang độ sáng khác thì đo lại phần này.')];
     }],
     ['Khăn thử', (c, a) => {
       const out = [h2('Mười cặp màu, |trên cùng một gương mặt'), p('Bấm một cặp để đưa lên ảnh lớn, rồi đổi qua lại giữa hai màu. Gương mặt giữ nguyên, chỉ cân trắng khi ảnh có giấy trắng. Màu màn hình lệch so với vải thật, nên dùng để chọn cặp khăn rồi thử lại dưới ánh sáng ban ngày.')];
@@ -81,7 +82,7 @@ export function renderTabs(root, act) {
       out.push(h3('Phiếu khăn'), p(a.sheet ? `Phiếu khăn nghiêng về ${SEASONS[a.sheet.primary].name}, kế đến ${SEASONS[a.sheet.secondary].name}. ${a.sheet.primary === a.checked.primary ? 'Trùng với số đo ảnh.' : `Số đo ảnh cho ${SEASONS[a.checked.primary].name}. Khi khác nhau, tin khăn thật.`}` : 'Chấm ít nhất hai cặp ở mỗi trục để xem phiếu khăn nghiêng về nhánh nào.'), h3('So hai nhánh gần nhất'));
       const [i, j] = [a.checked.primary, a.checked.secondary];
       const pal = (id, slot) => el('div', {}, el('h4', { textContent: SEASONS[id].name }), el('div', { className: 'sw' }, ...colorsOf(id).map((x) => press(btn(`${slot}:${x.name}`, { textContent: x.name, style: `background:${x.hex};color:${ink(x.hex)}`, onclick: () => { const v = { ...x, side: SEASONS[id].name }; act.stage(slot === 'a' ? v : c.stage.a, slot === 'b' ? v : c.stage.b, slot); } }), c.stage?.[slot].hex === x.hex && c.stage[slot].side === SEASONS[id].name))), p(`Để xa mặt: ${SEASONS[id].avoid.map((x) => x.name.toLowerCase()).join(', ')}.`, 'far'));
-      return [...out, el('div', { className: 'pal' }, pal(i, 'a'), pal(j, 'b')), chart(paletteMap({ name: SEASONS[i].name, colors: colorsOf(i) }, { name: SEASONS[j].name, colors: colorsOf(j) }, c.m.L))];
+      return [...out, el('div', { className: 'pal' }, pal(i, 'a'), pal(j, 'b')), chart(paletteMap({ name: SEASONS[i].name, colors: colorsOf(i) }, { name: SEASONS[j].name, colors: colorsOf(j) }, c.m.L, small()))];
     }],
     ['Ứng dụng', (c, a) => {
       const { checked } = a, said = adviceOf(c, a), id = checked.primary, k = contrastOf(c.m, c.tests), g = c.goals, mc = g.trait && messageColor(id, g.trait), full = Object.keys(GOALS).every((x) => g[x]), look = full && lookFor(id, g), all = colorsOf(id);

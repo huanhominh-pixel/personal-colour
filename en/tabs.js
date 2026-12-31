@@ -13,6 +13,7 @@ import { seasonWheel, huePlane, lightnessLadder, axes, rankBars, paletteMap, ask
 
 export { el };
 const p = (textContent, className = 'quiet') => el('p', { className, textContent }), h2 = (text) => duo('h2', text), h3 = (textContent) => el('h3', { textContent });
+const small = () => matchMedia('(max-width: 599px)').matches;
 const chart = (innerHTML) => el('div', { className: 'chart', innerHTML });
 const btn = (key, props, ...kids) => { const b = el('button', { type: 'button', ...props }, ...kids); b.dataset.k = key; return b; };
 const press = (b, on) => { b.setAttribute('aria-pressed', !!on); return b; };
@@ -57,18 +58,18 @@ export function renderTabs(root, act) {
       const rank = ranking(c.m, c.tests), far = ['warm–cool', 'light–deep', 'clear–soft'].map((n, i) => [n, Math.abs(s[0].at[i] - s[1].at[i])]).sort((x, y) => y[1] - x[1])[0][0];
       return [h2(`The ${far} axis |separates ${s[0].name} and ${s[1].name}`), p('Three skin measurements determine most of the conclusion.'),
         el('div', { className: 'lab' }, ...labWords(c.m).map((x) => el('div', {}, el('span', { textContent: x.axis }), el('b', { textContent: x.word }), el('p', { textContent: x.text }), el('small', { textContent: `Measured: ${x.value}` })))),
-        h3('Position on the twelve sub-season wheel'), p('The larger the dot, the closer the sub-season is to the measurements.'), el('div', { className: 'wheel chart', innerHTML: seasonWheel(rank) }),
+        h3('Position on the twelve sub-season wheel'), p('The larger the dot, the closer the sub-season is to the measurements.'), el('div', { className: 'wheel chart', innerHTML: seasonWheel(rank, small()) }),
         h3('Position on the three axes'), p('The circle is the client. The vertical marks are the conventional positions of the two closest sub-seasons.'),
-        chart(axes([result.warmth, result.light, result.clarity], s, hexOfLab([c.m.L, c.m.a, c.m.b]))),
-        h3('Distance to the twelve sub-seasons'), p('The shorter the bar, the closer the sub-season is to the measurements.'), chart(rankBars(rank.map((x) => ({ name: SEASONS[x.id].name, d: x.d })))),
-        h3('Undertone by area'), chart(huePlane(list)), h3('Raw measurements'),
+        chart(axes([result.warmth, result.light, result.clarity], s, hexOfLab([c.m.L, c.m.a, c.m.b]), small())),
+        h3('Distance to the twelve sub-seasons'), p('The shorter the bar, the closer the sub-season is to the measurements.'), chart(rankBars(rank.map((x) => ({ name: SEASONS[x.id].name, d: x.d })), small())),
+        h3('Undertone by area'), chart(huePlane(list, small())), h3('Raw measurements'),
         table(['Area', 'L*', 'a*', 'b*', 'Hue angle', 'ITA', 'ITA group'], list.map((x) => [el('span', {}, tint(x.hex), x.name), ...x.lab.map((v) => vn(v)), vn(hueOf(x.lab)) + '°', vn(itaOf(x.lab), 0) + '°', itaGroup(itaOf(x.lab))]))];
     }],
     ['Contrast', (c) => {
       const k = contrastOf(c.m, c.tests), f = c.m.features || {}, skin = [c.m.L, c.m.a, c.m.b], hair = hairLab(c.m, c.tests);
       const parts = [['Hair', hair], ['Eyes', f.eye || [c.m.eyeL, 0, 0]], ['Brows', f.brow], ['Lips', f.lip], ['Skin', skin]].filter(([, v]) => v).map(([name, v]) => ({ name, L: v[0], hex: hexOfLab(v) }));
       return [h2(`Skin and features ${vn(k.gap, 0)} L* points apart, |${k.name} contrast`), p('Each sample is placed at its true L* lightness. By professional convention, the wider the range, the more light–dark contrast the face can carry.'),
-        chart(lightnessLadder(parts, 'Hair', 'Skin')), h3('How to use this in outfits'), p({ high: 'Keep the two main pieces more than 40 L* points apart. Choose statement jewellery.', medium: 'Keep the two main pieces about 25 to 40 L* points apart. Choose medium-sized jewellery.', low: 'Combine colours of similar lightness, less than 25 L* points apart. Choose fine, delicate jewellery.' }[k.level]), p('If the client changes to a lighter or darker hair colour, measure this section again.')];
+        chart(lightnessLadder(parts, 'Hair', 'Skin', small())), h3('How to use this in outfits'), p({ high: 'Keep the two main pieces more than 40 L* points apart. Choose statement jewellery.', medium: 'Keep the two main pieces about 25 to 40 L* points apart. Choose medium-sized jewellery.', low: 'Combine colours of similar lightness, less than 25 L* points apart. Choose fine, delicate jewellery.' }[k.level]), p('If the client changes to a lighter or darker hair colour, measure this section again.')];
     }],
     ['Drapes', (c, a) => {
       const out = [h2('Ten colour pairs, |on the same face'), p('Select a pair to place it on the large photo, then switch between the two colours. The face is unchanged, with white balance applied only when the photo includes white paper. On-screen colours differ from real fabric, so use this to choose drapes, then test them in daylight.')];
@@ -81,7 +82,7 @@ export function renderTabs(root, act) {
       out.push(h3('Drape record'), p(a.sheet ? `The drape record leans ${SEASONS[a.sheet.primary].name}, then ${SEASONS[a.sheet.secondary].name}. ${a.sheet.primary === a.checked.primary ? 'Matches the photo measurements.' : `The photo measurements give ${SEASONS[a.checked.primary].name}. When they differ, trust the real drapes.`}` : 'Score at least two pairs on each axis to see which sub-season the drapes favour.'), h3('Compare the two closest sub-seasons'));
       const [i, j] = [a.checked.primary, a.checked.secondary];
       const pal = (id, slot) => el('div', {}, el('h4', { textContent: SEASONS[id].name }), el('div', { className: 'sw' }, ...colorsOf(id).map((x) => press(btn(`${slot}:${x.name}`, { textContent: x.name, style: `background:${x.hex};color:${ink(x.hex)}`, onclick: () => { const v = { ...x, side: SEASONS[id].name }; act.stage(slot === 'a' ? v : c.stage.a, slot === 'b' ? v : c.stage.b, slot); } }), c.stage?.[slot].hex === x.hex && c.stage[slot].side === SEASONS[id].name))), p(`Keep away from the face: ${SEASONS[id].avoid.map((x) => x.name.toLowerCase()).join(', ')}.`, 'far'));
-      return [...out, el('div', { className: 'pal' }, pal(i, 'a'), pal(j, 'b')), chart(paletteMap({ name: SEASONS[i].name, colors: colorsOf(i) }, { name: SEASONS[j].name, colors: colorsOf(j) }, c.m.L))];
+      return [...out, el('div', { className: 'pal' }, pal(i, 'a'), pal(j, 'b')), chart(paletteMap({ name: SEASONS[i].name, colors: colorsOf(i) }, { name: SEASONS[j].name, colors: colorsOf(j) }, c.m.L, small()))];
     }],
     ['Application', (c, a) => {
       const { checked } = a, said = adviceOf(c, a), id = checked.primary, k = contrastOf(c.m, c.tests), g = c.goals, mc = g.trait && messageColor(id, g.trait), full = Object.keys(GOALS).every((x) => g[x]), look = full && lookFor(id, g), all = colorsOf(id);
