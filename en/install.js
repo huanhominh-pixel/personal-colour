@@ -17,6 +17,7 @@ export function setupInstall({ buttons, hint, update }) {
   addEventListener('appinstalled', () => { show(false); hint.hidden = true; });
   for (const b of buttons) b.onclick = async () => {
     if (ask) { const e = ask; ask = null; await e.prompt(); if ((await e.userChoice).outcome === 'accepted') show(false); else ask = null; return; }
+    if (phone) { location.href = new URL('cai-dat.html', import.meta.url).href; return; } // trang hướng dẫn có hình, đúng loại máy
     hint.textContent = how.text; hint.hidden = false; hint.scrollIntoView({ block: 'nearest' });
   };
   if (!('serviceWorker' in navigator)) return;

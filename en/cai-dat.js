@@ -4,13 +4,16 @@ export function device(ua, touchPoints = 0) {
   if (/Zalo|FBAN|FBAV|FB_IAB|Instagram|Line\/|; wv\)/i.test(ua)) return { kind: 'inside', android };
   // Android có trình duyệt riêng của hãng, tên mục khác nhau, nên mời mở bằng Chrome cho đúng các bước
   if (android) return { kind: 'android', android, other: !/Chrome\//.test(ua) || /SamsungBrowser|MiuiBrowser|OPR\/|UCBrowser|HuaweiBrowser|VivoBrowser|HeyTapBrowser/.test(ua) };
-  return apple ? { kind: 'iphone', crios: /CriOS/.test(ua) } : { kind: 'desktop' };
+  if (!apple) return { kind: 'desktop' };
+  // Safari trên iPhone đổi chỗ nút Chia sẻ theo từng đời: iOS 27 nằm trong nút ba vạch, iOS 26 trong nút ba chấm, trước đó và trên iPad thì hiện sẵn
+  const v = /iPhone|iPod/.test(ua) && !/CriOS|FxiOS|EdgiOS/.test(ua) ? Number(ua.match(/Version\/(\d+)/)?.[1]) : 0;
+  return { kind: 'iphone', bar: v >= 27 ? 'lines' : v === 26 ? 'dots' : 'share' };
 }
 export const chromeLink = (url) => `intent://${url.replace(/^https:\/\//, '')}#Intent;scheme=https;package=com.android.chrome;end`;
 
 function setup() {
   const $ = (id) => document.getElementById(id), d = device(navigator.userAgent, navigator.maxTouchPoints), body = document.body, url = location.origin + location.pathname;
-  body.dataset.kind = d.kind; if (d.crios) body.dataset.crios = '';
+  body.dataset.kind = d.kind; if (d.bar) body.dataset.bar = d.bar;
   $('chrome').hidden = !d.android; $('chrome2').hidden = !d.other;
   if (d.android) $('chrome').href = $('chrome2').href = chromeLink(url);
   $('to-android').onclick = () => { body.dataset.kind = 'android'; }; $('to-iphone').onclick = () => { body.dataset.kind = 'iphone'; };

@@ -21,13 +21,15 @@
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="cai-dat.css">
 </head>
-<body data-kind="desktop">
+<body data-kind="desktop" data-bar="any">
 <main>
   <header>
     <img class="logo" src="icons/icon-192.png" alt="" width="96" height="96">
     <h1><span>Cài Personal Colour</span> <em>lên điện thoại</em></h1>
     <p><span>Phân tích màu sắc cá nhân từ ảnh.</span> <span>Miễn phí, không cần tài khoản.</span></p>
   </header>
+
+  <div class="use"><a class="btn" href="./">Dùng ngay</a><p>Không cần cài. Muốn có logo trên màn hình chính, làm theo các bước dưới đây.</p></div>
 
   <section class="card done" id="done" hidden role="status">
     <h2>Đã cài xong</h2>
@@ -54,9 +56,13 @@
 
     <section class="card iphone">
       <h2>iPhone và iPad</h2>
+      <p>Các nút này nằm trên thanh trình duyệt. Hình chỉ để minh họa.</p>
       <ol>
-        <li><div><b>Chạm nút Chia sẻ</b><p class="safari">Nếu chưa thấy, chạm nút ba chấm trước.</p><p class="crios">Nút này nằm trên thanh địa chỉ.</p></div><div class="pic"><span class="round"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14V3m0 0L8.5 6.5M12 3l3.5 3.5M8 10H6v11h12V10h-2"/></svg></span></div></li>
-        <li><div><b>Chọn Thêm vào MH chính</b><p>Kéo danh sách xuống để thấy mục này.</p></div><div class="pic"><span class="row">Thêm vào MH chính<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/></svg></span></div></li>
+        <li class="v lines"><div><b>Chạm nút ba vạch</b><p>Ở đầu thanh địa chỉ, cuối màn hình. Nếu thanh đã thu nhỏ, chạm vào địa chỉ trước.</p></div><div class="pic"><span class="bar"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h9"/></svg></i>github.io</span></div></li>
+        <li class="v dots"><div><b>Chạm nút ba chấm</b><p>Ở bên phải thanh địa chỉ.</p></div><div class="pic"><span class="bar">github.io<i class="end"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg></i></span></div></li>
+        <li class="v any"><div><b>Mở menu ở thanh địa chỉ</b><p>iOS 27 là nút ba vạch, iOS 26 là nút ba chấm. Máy cũ hơn bỏ qua bước này.</p></div><div class="pic"><span class="bar"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h9"/></svg></i>github.io<i class="end"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg></i></span></div></li>
+        <li><div><b>Chạm Chia sẻ</b><p class="v lines dots any">Nếu thanh trình duyệt có sẵn nút này, chạm thẳng vào nút.</p><p class="v share">Nút này nằm trên thanh trình duyệt.</p></div><div class="pic"><span class="row"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14V3m0 0L8.5 6.5M12 3l3.5 3.5M8 10H6v11h12V10h-2"/></svg>Chia sẻ</span></div></li>
+        <li><div><b>Chọn Thêm vào MH chính</b><p class="v lines dots any">Nếu chưa thấy, chạm nút mũi tên xuống để mở thêm mục.</p><p class="v share">Kéo danh sách xuống để thấy mục này.</p></div><div class="pic"><span class="row">Thêm vào MH chính<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/></svg></span></div></li>
         <li><div><b>Chạm Thêm</b><p>Nút nằm ở góc trên màn hình.</p></div><div class="pic"><span class="row app"><img src="icons/icon-192.png" alt="" width="30" height="30">Personal Colour<strong>Thêm</strong></span></div></li>
       </ol>
     </section>
@@ -78,7 +84,6 @@
     <button type="button" class="link" id="to-android">Tôi dùng Android</button>
     <button type="button" class="link" id="to-iphone">Tôi dùng iPhone</button>
     <button type="button" class="link" id="print">In trang này</button>
-    <a class="link" href="./">Dùng ngay, không cài</a>
     <a class="link" href="en/cai-dat.html" hreflang="en" lang="en">English</a>
   </nav>
 </main>

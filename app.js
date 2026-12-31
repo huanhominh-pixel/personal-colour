@@ -27,6 +27,7 @@ let page = '';
 // Bản đã cài và trang mở từ hồ sơ khách vào thẳng màn phân tích
 const FIRST = clientId || matchMedia('(display-mode: standalone)').matches ? 'start' : 'home';
 function show(name, push = true) {
+  if (adding && name === 'result') { adding = false; photo = null; } // bấm lùi giữa chừng thì bỏ việc thêm ảnh, để ảnh sau không bị tính cho khách này
   $('app').dataset.view = name; $('nav').hidden = ['result', 'measure', 'saved'].includes(name) || !!clientId;
   for (const b of document.querySelectorAll('#nav [data-go]')) b.toggleAttribute('aria-current', name === 'palettes' && b.dataset.go === `p:${page.includes('~') ? 'so-sanh' : page}`);
   document.querySelectorAll('main [data-view]').forEach((s) => { s.hidden = s.dataset.view !== name; });

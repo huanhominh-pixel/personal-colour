@@ -15,13 +15,17 @@ h2 { font-weight: 600; font-size: 19px; line-height: 1.3; }
 .card > p { margin-top: 6px; color: var(--soft); text-wrap: balance; }
 ol { list-style: none; counter-reset: n; margin-top: 6px; }
 li { counter-increment: n; display: grid; grid-template-columns: 30px 1fr; gap: 0 12px; padding: 18px 0; border-top: 1px solid var(--line); }
-li:first-child { border-top: 0; } li:last-child { padding-bottom: 0; }
+ol { overflow: hidden; } li { margin-top: -1px; } li:last-child { padding-bottom: 0; }
 li::before { content: counter(n); width: 30px; height: 30px; border-radius: 50%; background: #f3dcdc; color: var(--deep); font-weight: 600; font-size: 15px; line-height: 30px; text-align: center; }
 li b { display: block; font-weight: 600; line-height: 1.35; padding: 4px 0; text-wrap: balance; }
 li p { color: var(--soft); font-size: 15px; line-height: 1.45; text-wrap: balance; }
-/* Hình minh họa: phỏng theo nút thật trên điện thoại, nền sáng để dễ nhận ra */
+/* Hình minh họa: phẳng, không bóng, để không ai nhầm là nút bấm */
 .pic { grid-column: 2; margin-top: 12px; }
-.round, .row { display: inline-flex; align-items: center; background: #fff; box-shadow: 0 2px 10px rgb(112 62 76 / .12); }
+.pic { pointer-events: none; user-select: none; -webkit-user-select: none; }
+.round, .row, .bar { display: inline-flex; align-items: center; background: #f6e9e4; color: var(--soft); }
+.bar { gap: 14px; min-height: 48px; padding: 5px 18px 5px 5px; border-radius: 99px; font-size: 15px; } .bar i { display: grid; place-items: center; width: 38px; height: 38px; border: 2px solid var(--deep); border-radius: 50%; } .bar .end { margin-right: -13px; } .dots .bar { padding-left: 18px; }
+.bar svg path[d*=".01"] { stroke-width: 3.4; }
+.use { margin-top: 26px; text-align: center; } .use .btn { max-width: 340px; margin: 0 auto; } .use p { margin: 14px auto 0; max-width: 24em; color: var(--soft); font-size: 15px; text-wrap: balance; }
 .round { width: 52px; height: 52px; border-radius: 50%; justify-content: center; }
 .row { gap: 12px; min-height: 48px; padding: 8px 16px; border-radius: 14px; font-size: 15px; line-height: 1.3; }
 .row strong { color: var(--deep); font-weight: 600; padding-left: 12px; border-left: 1px solid var(--line); white-space: nowrap; }
@@ -40,11 +44,13 @@ nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 22px; marg
 :focus-visible { outline: 3px solid var(--deep); outline-offset: 3px; }
 
 /* Mỗi máy chỉ thấy phần của mình. Máy tính thấy mã QR và cả hai cách. */
-.inside, .crios, .link[id], [data-kind=desktop] #direct { display: none; }
+.inside, .v, .link[id], [data-kind=desktop] #direct { display: none; }
 [data-kind=iphone] :is(.qr, .android), [data-kind=android] :is(.qr, .iphone), [data-kind=inside] .ways { display: none; }
 [data-kind=inside] .inside { display: block; }
 [data-kind=iphone] #to-android, [data-kind=android] #to-iphone, [data-kind=desktop] #print { display: inline-block; }
-[data-crios] .crios { display: block; } [data-crios] .safari { display: none; }
+[data-bar=lines] .lines, [data-bar=dots] .dots, [data-bar=any] .any, [data-bar=share] .share { display: block; } [data-bar=lines] li.lines, [data-bar=dots] li.dots, [data-bar=any] li.any { display: grid; }
+/* Trong Zalo, Facebook: mở bằng trình duyệt trước, dùng ngay là lựa chọn sau */
+[data-kind=inside] main { display: flex; flex-direction: column; } [data-kind=inside] .use { order: 1; } [data-kind=inside] :is(.note, nav) { order: 2; } [data-kind=inside] .use .btn { width: 100%; background: transparent; border-color: var(--line); color: var(--ink); } [data-kind=inside] .use p { display: none; }
 
 @media (min-width: 1000px) {
   [data-kind=desktop] main { max-width: 1180px; padding-top: 48px; }
@@ -55,9 +61,9 @@ nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 22px; marg
 @media (max-width: 400px) { .row { gap: 9px; padding: 8px 12px; font-size: 14px; white-space: nowrap; } .row strong { padding-left: 9px; } }
 @media print {
   @page { size: A4; margin: 12mm; }
-  html, body { background: #fff; } body { font-size: 12px; } main, [data-kind=desktop] main { max-width: none; padding: 0; } nav, .btn, #direct { display: none !important; }
+  html, body { background: #fff; } body { font-size: 12px; } main, [data-kind=desktop] main { max-width: none; padding: 0; } nav, .btn, .use, #direct { display: none !important; }
   .logo { width: 56px; height: 56px; margin-bottom: 8px; box-shadow: none; } [data-kind=desktop] h1 { font-size: 30px; }
   [data-kind=desktop] .ways { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; margin-top: 6mm; } [data-kind=desktop] .ways .card { margin: 0; padding: 5mm; break-inside: avoid; } [data-kind=desktop] .qr { grid-column: 1 / -1; }
-  .qr img { width: 72mm; margin: 2mm auto; } li { padding: 7px 0; } li p { font-size: 12px; } .pic { margin-top: 5px; } .round { width: 38px; height: 38px; } .row { min-height: 38px; padding: 4px 12px; font-size: 12px; } .note { margin-top: 4mm; font-size: 12px; } body { min-height: 0; } .round, .row { box-shadow: none; border: 1px solid var(--line); }
+  .qr img { width: 58mm; margin: 1mm auto; } li { padding: 5px 0; } main { zoom: .88; } li p { font-size: 12px; } .pic { margin-top: 5px; } .round { width: 38px; height: 38px; } .row { min-height: 38px; padding: 4px 12px; font-size: 12px; } .note { margin-top: 4mm; font-size: 12px; } body { min-height: 0; } .bar { min-height: 34px; padding-block: 2px; font-size: 12px; } .bar i { width: 28px; height: 28px; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
