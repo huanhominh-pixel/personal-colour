@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; base-uri 'self'; form-action 'none'">
+<meta name="ban" content="web">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fbf4f1">
+<title>Cài Personal Colour lên điện thoại</title>
+<meta name="description" content="Ứng dụng phân tích màu sắc cá nhân, miễn phí. Cài trong vài lần chạm.">
+<meta property="og:title" content="Cài Personal Colour lên điện thoại">
+<meta property="og:description" content="Ứng dụng phân tích màu sắc cá nhân, miễn phí. Cài trong vài lần chạm.">
+<meta property="og:image" content="https://huanhominh-pixel.github.io/personal-colour/icons/icon-512.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="48x48" href="icons/icon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-180.png">
+<meta name="apple-mobile-web-app-title" content="Personal Colour">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="cai-dat.css">
+</head>
+<body data-kind="desktop">
+<main>
+  <header>
+    <img class="logo" src="icons/icon-192.png" alt="" width="96" height="96">
+    <h1><span>Cài Personal Colour</span> <em>lên điện thoại</em></h1>
+    <p><span>Phân tích màu sắc cá nhân từ ảnh.</span> <span>Miễn phí, không cần tài khoản.</span></p>
+  </header>
+
+  <section class="card done" id="done" hidden role="status">
+    <h2>Đã cài xong</h2>
+    <p>Mở Personal Colour từ biểu tượng trên màn hình chính.</p>
+  </section>
+
+  <section class="card inside">
+    <h2>Mở bằng trình duyệt trước</h2>
+    <p>Bạn đang xem trong một ứng dụng nhắn tin, nơi này chưa cài được.</p>
+    <a class="btn" id="chrome">Mở bằng Chrome</a>
+    <ol>
+      <li><div><b>Chạm nút menu</b><p>Thường là ba chấm ở góc màn hình.</p></div><div class="pic"><span class="round"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg></span></div></li>
+      <li><div><b>Chọn mở bằng trình duyệt</b><p>iPhone dùng Safari, Android dùng Chrome.</p></div><div class="pic"><span class="row">Mở bằng trình duyệt<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="m15 9-2 4-4 2 2-4z"/></svg></span></div></li>
+    </ol>
+    <button type="button" class="btn line" id="copy">Sao chép link</button>
+  </section>
+
+  <div class="ways">
+    <section class="card qr">
+      <h2>Quét bằng camera điện thoại</h2>
+      <img src="icons/qr-vi.svg" alt="Mã QR mở trang cài đặt Personal Colour" width="260" height="260">
+      <p>Hướng camera vào mã, rồi chạm vào link hiện ra.</p>
+    </section>
+
+    <section class="card iphone">
+      <h2>iPhone và iPad</h2>
+      <ol>
+        <li><div><b>Chạm nút Chia sẻ</b><p class="safari">Nếu chưa thấy, chạm nút ba chấm trước.</p><p class="crios">Nút này nằm trên thanh địa chỉ.</p></div><div class="pic"><span class="round"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14V3m0 0L8.5 6.5M12 3l3.5 3.5M8 10H6v11h12V10h-2"/></svg></span></div></li>
+        <li><div><b>Chọn Thêm vào MH chính</b><p>Kéo danh sách xuống để thấy mục này.</p></div><div class="pic"><span class="row">Thêm vào MH chính<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/></svg></span></div></li>
+        <li><div><b>Chạm Thêm</b><p>Nút nằm ở góc trên màn hình.</p></div><div class="pic"><span class="row app"><img src="icons/icon-192.png" alt="" width="30" height="30">Personal Colour<strong>Thêm</strong></span></div></li>
+      </ol>
+    </section>
+
+    <section class="card android">
+      <h2>Android</h2>
+      <div id="direct" hidden><button type="button" class="btn" id="install">Cài lên máy</button><p>Hoặc làm theo ba bước dưới đây.</p></div>
+      <a class="btn" id="chrome2" hidden>Mở bằng Chrome</a>
+      <ol>
+        <li><div><b>Chạm menu ba chấm</b><p>Nút nằm ở góc trên của Chrome.</p></div><div class="pic"><span class="round"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v.01M12 12v.01M12 19v.01"/></svg></span></div></li>
+        <li><div><b>Chọn Thêm vào màn hình chính</b><p>Có máy ghi là Cài đặt ứng dụng.</p></div><div class="pic"><span class="row"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3H7v18h10v-8M17 3v7m0 0-3-3m3 3 3-3"/></svg>Thêm vào màn hình chính</span></div></li>
+        <li><div><b>Chạm Cài đặt</b><p>Logo sẽ hiện trên màn hình chính.</p></div><div class="pic"><span class="row app"><img src="icons/icon-192.png" alt="" width="30" height="30">Personal Colour<strong>Cài đặt</strong></span></div></li>
+      </ol>
+    </section>
+  </div>
+
+  <p class="note"><span>Lần đầu nên dùng Wi-Fi, tải khoảng 34 MB.</span> <span>Ảnh luôn nằm trên máy của bạn.</span></p>
+  <nav>
+    <button type="button" class="link" id="to-android">Tôi dùng Android</button>
+    <button type="button" class="link" id="to-iphone">Tôi dùng iPhone</button>
+    <button type="button" class="link" id="print">In trang này</button>
+    <a class="link" href="./">Dùng ngay, không cài</a>
+    <a class="link" href="en/cai-dat.html" hreflang="en" lang="en">English</a>
+  </nav>
+</main>
+<script type="module" src="cai-dat.js"></script>
+</body>
+</html>
