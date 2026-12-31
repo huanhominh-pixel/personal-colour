@@ -1,10 +1,10 @@
 // Lưu sẵn mã, font và mô hình để dùng khi mất mạng. Không bao giờ lưu API, khu vực chuyên gia hay ảnh khách.
-const VERSION = '5fe66c2445a3'; // máy chủ điền theo nội dung các file dưới đây
+const VERSION = '1275743e4f2f'; // máy chủ điền theo nội dung các file dưới đây
 const NAME = 'pc-' + VERSION, BASE = new URL('./', self.location.href || self.location.origin).pathname; // trang có thể nằm ở thư mục con
 const FILES = [
   "/", "/fonts.css", "/studio.css", "/manifest.webmanifest", "/icons/icon-192.png",
-  "/app.js", "/person.js", "/lines.js", "/analysis.js", "/tabs.js", "/queue.js", "/export.js", "/install.js", "/color.js", "/indices.js", "/seasons.js", "/drape.js", "/evidence.js", "/check.js", "/guide.js", "/look.js", "/dom.js", "/palettes.js", "/stars.js", "/home.js", "/charts.js", "/cloth.js", "/segment.js", "/report-file.js",
-  "/en/", "/en/manifest.webmanifest", "/en/app.js", "/en/person.js", "/en/lines.js", "/en/analysis.js", "/en/tabs.js", "/en/queue.js", "/en/export.js", "/en/install.js", "/en/color.js", "/en/indices.js", "/en/seasons.js", "/en/drape.js", "/en/evidence.js", "/en/check.js", "/en/guide.js", "/en/look.js", "/en/dom.js", "/en/palettes.js", "/en/stars.js", "/en/home.js", "/en/charts.js", "/en/cloth.js", "/en/segment.js", "/en/report-file.js",
+  "/app.js", "/person.js", "/lines.js", "/analysis.js", "/tabs.js", "/queue.js", "/export.js", "/pdf.js", "/install.js", "/color.js", "/indices.js", "/seasons.js", "/drape.js", "/evidence.js", "/check.js", "/guide.js", "/look.js", "/dom.js", "/palettes.js", "/stars.js", "/home.js", "/charts.js", "/cloth.js", "/segment.js", "/report-file.js",
+  "/en/", "/en/manifest.webmanifest", "/en/app.js", "/en/person.js", "/en/lines.js", "/en/analysis.js", "/en/tabs.js", "/en/queue.js", "/en/export.js", "/en/pdf.js", "/en/install.js", "/en/color.js", "/en/indices.js", "/en/seasons.js", "/en/drape.js", "/en/evidence.js", "/en/check.js", "/en/guide.js", "/en/look.js", "/en/dom.js", "/en/palettes.js", "/en/stars.js", "/en/home.js", "/en/charts.js", "/en/cloth.js", "/en/segment.js", "/en/report-file.js",
   "/fonts/NotoSerif-normal-latin.woff2", "/fonts/NotoSerif-normal-vietnamese.woff2", "/fonts/Manrope-normal-latin.woff2", "/fonts/Manrope-normal-vietnamese.woff2",
   "/anh/mo-dau.jpg", "/anh/do-mau.jpg", "/anh/trang-1.jpg", "/anh/trang-2.jpg", "/anh/trang-3.jpg", "/anh/trang-4.jpg", "/anh/en-trang-1.jpg", "/anh/en-trang-2.jpg", "/anh/en-trang-3.jpg", "/anh/en-trang-4.jpg",
   "/vendor/vision_bundle.mjs", "/vendor/wasm/vision_wasm_internal.js", "/vendor/wasm/vision_wasm_internal.wasm", "/vendor/face_landmarker.task", "/vendor/selfie_multiclass_256x256.tflite"

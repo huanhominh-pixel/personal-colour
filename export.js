@@ -1,8 +1,9 @@
-// Gom ảnh, font và số đo thành một file báo cáo, rồi lưu vào thư mục, chia sẻ hoặc tải về.
+// Gom ảnh, font và số đo thành báo cáo PDF, rồi lưu vào thư mục, chia sẻ hoặc tải về.
 import { AXES } from './drape.js';
 import { outfitsFor } from './look.js';
 import { drawDrape } from './segment.js';
 import { buildReport } from './report-file.js';
+import { toPdf } from './pdf.js';
 
 const uri = (blob) => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = () => no(r.error); r.readAsDataURL(blob); });
 let fonts;
@@ -23,7 +24,8 @@ export async function makeReport(c, a) {
 }
 
 export async function saveToFolder(name, html) {
-  const res = await fetch(`/api/inbox/report?name=${encodeURIComponent(name)}`, { method: 'POST', headers: { 'Content-Type': 'text/html; charset=utf-8' }, body: html }), d = await res.json();
+  const pdf = await toPdf(html);
+  const res = await fetch(`/api/inbox/report?name=${encodeURIComponent(name)}`, { method: 'POST', headers: { 'Content-Type': 'application/pdf' }, body: pdf }), d = await res.json();
   if (!res.ok) throw new Error(d.error);
   return `Đã lưu khach-hang/bao-cao/${d.file}`;
 }
@@ -32,7 +34,10 @@ export async function saveToFolder(name, html) {
 const touch = () => matchMedia('(pointer: coarse)').matches;
 export async function deliver(c, html) {
   if (c.inbox) return { text: await saveToFolder(c.inbox, html) };
-  const file = new File([html], `${c.label.replace(/[\\/:*?"<>|]+/g, ' ').trim() || 'khach'}-bao-cao.html`, { type: 'text/html' });
+  const name = `${c.label.replace(/[\\/:*?"<>|]+/g, ' ').trim() || 'khach'}-bao-cao`; let file;
+  // Trình duyệt quá cũ không vẽ được PDF thì vẫn trao báo cáo, kèm cách tự lưu PDF
+  try { file = new File([await toPdf(html)], `${name}.pdf`, { type: 'application/pdf' }); }
+  catch (e) { console.error(e); save(new File([html], `${name}.html`, { type: 'text/html' })); return { bad: true, text: 'Trình duyệt này không tạo được PDF nên báo cáo được tải dạng trang web. Hãy mở tệp, chọn In rồi chọn Lưu thành PDF.' }; }
   return touch() && navigator.canShare?.({ files: [file] }) ? { file, text: 'Báo cáo đã sẵn sàng.' } : { text: save(file) };
 }
 export function save(file) {

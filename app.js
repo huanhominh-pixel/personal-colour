@@ -211,14 +211,14 @@ async function finish(c, send) {
   if (!c.logged && !WEB) { c.logged = true; post('/api/findings', { ids: a.checked.findings.filter((f) => f.status !== 'ok').map((f) => f.id) }, 10_000, false).catch(() => { c.logged = false; }); }
   return text;
 }
-const resetExport = () => { const b = $('export'); clearTimeout(b.timer); b.disabled = false; b.title = ''; b.file = null; b.textContent = 'Xuất báo cáo'; };
+const resetExport = () => { const b = $('export'); clearTimeout(b.timer); b.disabled = false; b.title = ''; b.file = null; b.textContent = 'Xuất báo cáo PDF'; };
 const saved = () => { const b = $('export'); b.textContent = 'Đã lưu báo cáo'; b.timer = setTimeout(resetExport, 4000); };
 $('export').onclick = async () => {
   const ready = $('export').file; if (ready) { const text = await share(ready); if (text && $('export').file === ready) { resetExport(); say('export-msg', text); saved(); } return; }
-  const c = cur, b = $('export'), here = () => c === cur; resetExport(); b.disabled = true; b.textContent = 'Đang lưu'; say('export-msg', '');
+  const c = cur, b = $('export'), here = () => c === cur; resetExport(); b.disabled = true; b.textContent = 'Đang tạo PDF'; say('export-msg', '');
   // Nút tự báo kết quả rồi trở lại. Câu đầy đủ dành cho trình đọc màn hình và khi rê chuột, chỉ hiện chữ khi có lỗi.
   let text = '', bad = false, file = null;
-  try { ({ text, file = null } = await finish(c, (html) => deliver(c, html))); } catch (e) { console.error(e); bad = true; text = `Chưa xuất được báo cáo. ${e.message}`; }
+  try { ({ text, file = null, bad = false } = await finish(c, (html) => deliver(c, html))); } catch (e) { console.error(e); bad = true; text = `Chưa xuất được báo cáo. ${e.message}`; }
   if (!here()) return; // đã sang khách khác
   resetExport(); say('export-msg', text, bad); b.title = text;
   if (file) { b.file = file; b.textContent = 'Lưu hoặc gửi báo cáo'; } else if (!bad) saved();
