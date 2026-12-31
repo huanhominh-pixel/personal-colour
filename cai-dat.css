@@ -21,10 +21,14 @@ li b { display: block; font-weight: 600; line-height: 1.35; padding: 4px 0; text
 li p { color: var(--soft); font-size: 15px; line-height: 1.45; text-wrap: balance; }
 /* Hình minh họa: phẳng, không bóng, để không ai nhầm là nút bấm */
 .pic { grid-column: 2; margin-top: 12px; }
-.pic { pointer-events: none; user-select: none; -webkit-user-select: none; }
-.round, .row, .bar { display: inline-flex; align-items: center; background: #f6e9e4; color: var(--soft); }
-.bar { gap: 14px; min-height: 48px; padding: 5px 18px 5px 5px; border-radius: 99px; font-size: 15px; } .bar i { display: grid; place-items: center; width: 38px; height: 38px; border: 2px solid var(--deep); border-radius: 50%; } .bar .end { margin-right: -13px; } .dots .bar { padding-left: 18px; }
-.bar svg path[d*=".01"] { stroke-width: 3.4; }
+.pic { user-select: none; -webkit-user-select: none; }
+.round, .row { display: inline-flex; align-items: center; background: #f6e9e4; color: var(--soft); }
+.phone svg { display: block; width: 240px; max-width: 100%; height: auto; } .phone .body { fill: #fdf6f2; stroke: #cdb3ab; stroke-width: 2; } .phone .text { stroke: #ead9d2; stroke-width: 6; } .phone .pill { fill: #f3e4de; stroke: none; } .phone .hit { fill: #fff; stroke: var(--deep); stroke-width: 2; } .phone .ink { stroke-width: 2.2; } .phone .ink[d*=".01"] { stroke-width: 3.6; }
+/* Bong bóng ở đáy màn hình, mũi tên chỉ xuống nút thật của Safari */
+.tip { display: none; } [data-tip] .tip { position: fixed; z-index: 5; left: 14px; right: 14px; bottom: 16px; display: block; padding: 13px 18px 42px; border: 1.5px solid #cf9aa5; border-radius: 20px; background: #fffaf7; color: var(--ink); text-wrap: balance; font-weight: 600; font-size: 16px; line-height: 1.35; text-align: center; box-shadow: 0 10px 30px rgb(112 62 76 / .3); }
+.tip svg { position: absolute; bottom: 9px; left: var(--at); width: 28px; height: 28px; margin-left: -14px; stroke-width: 2.4; }
+.tip::after { content: ""; position: absolute; bottom: -8.5px; left: var(--at); width: 15px; height: 15px; margin-left: -7.5px; background: #fffaf7; border: solid #cf9aa5; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); } [data-tip=lines] { --at: 24%; } [data-tip=dots] { --at: 91%; } [data-tip=share] { --at: 50%; }
+[data-tip] main { padding-bottom: 150px; } .tip.nudge svg { animation: nudge .5s 3; } @keyframes nudge { 50% { transform: translateY(8px); } } @media (prefers-reduced-motion: reduce) { .tip.nudge svg { animation: none; } }
 .use { margin-top: 26px; text-align: center; } .use .btn { max-width: 340px; margin: 0 auto; } .use p { margin: 14px auto 0; max-width: 24em; color: var(--soft); font-size: 15px; text-wrap: balance; }
 .round { width: 52px; height: 52px; border-radius: 50%; justify-content: center; }
 .row { gap: 12px; min-height: 48px; padding: 8px 16px; border-radius: 14px; font-size: 15px; line-height: 1.3; }
@@ -64,6 +68,6 @@ nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 22px; marg
   html, body { background: #fff; } body { font-size: 12px; } main, [data-kind=desktop] main { max-width: none; padding: 0; } nav, .btn, .use, #direct { display: none !important; }
   .logo { width: 56px; height: 56px; margin-bottom: 8px; box-shadow: none; } [data-kind=desktop] h1 { font-size: 30px; }
   [data-kind=desktop] .ways { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; margin-top: 6mm; } [data-kind=desktop] .ways .card { margin: 0; padding: 5mm; break-inside: avoid; } [data-kind=desktop] .qr { grid-column: 1 / -1; }
-  .qr img { width: 58mm; margin: 1mm auto; } li { padding: 5px 0; } main { zoom: .88; } li p { font-size: 12px; } .pic { margin-top: 5px; } .round { width: 38px; height: 38px; } .row { min-height: 38px; padding: 4px 12px; font-size: 12px; } .note { margin-top: 4mm; font-size: 12px; } body { min-height: 0; } .bar { min-height: 34px; padding-block: 2px; font-size: 12px; } .bar i { width: 28px; height: 28px; }
+  .qr img { width: 58mm; margin: 1mm auto; } li { padding: 5px 0; } main { zoom: .88; } li p { font-size: 12px; } .pic { margin-top: 5px; } .round { width: 38px; height: 38px; } .row { min-height: 38px; padding: 4px 12px; font-size: 12px; } .note { margin-top: 4mm; font-size: 12px; } body { min-height: 0; } .tip { display: none !important; } .phone svg { width: 40mm; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
