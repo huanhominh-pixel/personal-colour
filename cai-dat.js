@@ -18,6 +18,10 @@ export const safariLink = (url, ua = '') => /Instagram/.test(ua) ? `instagram://
 function setup() {
   const $ = (id) => document.getElementById(id), d = device(navigator.userAgent, navigator.maxTouchPoints), body = document.body, url = location.origin + location.pathname;
   body.dataset.kind = d.kind; body.dataset.ready = ''; if (d.bar) body.dataset.bar = d.bar; if (d.below) body.dataset.tip = d.bar;
+  // Trang bị cuộn thì Safari thu nhỏ thanh địa chỉ và giấu nút cần bấm: khung nhìn cao lên, nên đổi lời chỉ dẫn
+  let width = innerWidth, least = innerHeight;
+  const bar = () => { if (innerWidth !== width) { width = innerWidth; least = innerHeight; } least = Math.min(least, innerHeight); body.toggleAttribute('data-low', innerHeight - least > 25 && (window.visualViewport?.scale ?? 1) < 1.05); };
+  if (d.below && d.bar !== 'pad') addEventListener('resize', bar);
   // Chạm vào một bước trong danh sách thì mũi tên nhún để chỉ về nút thật
   for (const p of document.querySelectorAll('.iphone li')) p.onclick = () => { const t = $('tip'); t.classList.remove('nudge'); void t.offsetWidth; t.classList.add('nudge'); };
   const away = safariLink(url, navigator.userAgent), steps = () => { body.dataset.steps = ''; };

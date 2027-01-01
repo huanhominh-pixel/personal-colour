@@ -65,6 +65,9 @@ body:not([data-ready]) main { animation: wait 4s step-end; } @keyframes wait { f
 [data-kind=iphone] .logo { width: 56px; height: 56px; margin: 0; border-radius: 14px; } [data-kind=iphone] h1 { font-size: 23px; } [data-kind=iphone] .card { margin-top: 14px; padding: 8px 16px 14px; } [data-kind=iphone] ol { margin: 0; }
 [data-kind=iphone] .use { order: 1; margin-top: 14px; } [data-kind=iphone] .use .btn { margin-top: 0; background: transparent; border-color: var(--line); color: var(--ink); } [data-kind=iphone] :is(.note, nav) { order: 2; }
 [data-tip=pad] .tip { top: 12px; bottom: auto; left: auto; width: 380px; padding: 42px 18px 13px; } [data-tip=pad] .tip svg { top: 9px; bottom: auto; rotate: 180deg; } [data-tip=pad] .tip::after { display: none; } [data-tip=pad] { --at: 78%; } [data-tip=pad] main { padding: 120px 20px 32px; }
+.low { display: none; } [data-low] .tip .low { display: block; } [data-low] .tip .v { display: none; } [data-low][data-tip] { --at: 50%; }
+[data-kind=iphone] .note { display: none; } [data-kind=iphone][data-tip]:not([data-tip=pad]) main { padding-bottom: 108px; }
+@media (max-height: 600px) { [data-kind=iphone] main { padding-top: 10px; } [data-kind=iphone] .ic { width: 34px; height: 34px; } [data-kind=iphone] .use .btn { min-height: 46px; padding-block: 8px; } [data-kind=iphone] nav { margin-top: 2px; } }
 .btn:disabled { opacity: .7; cursor: default; } .or { padding-top: 6px; }
 /* Trong Zalo, Facebook: mở bằng trình duyệt trước, dùng ngay là lựa chọn sau */
 [data-kind=inside] main { display: flex; flex-direction: column; } [data-kind=inside] .use { order: 1; } [data-kind=inside] :is(.note, nav) { order: 2; } [data-kind=inside] .use .btn { width: 100%; background: transparent; border-color: var(--line); color: var(--ink); } [data-kind=inside] .use p { display: none; }
