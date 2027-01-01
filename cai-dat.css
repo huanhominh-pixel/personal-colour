@@ -23,7 +23,6 @@ li p { color: var(--soft); font-size: 15px; line-height: 1.45; text-wrap: balanc
 .pic { grid-column: 2; margin-top: 12px; }
 .pic { user-select: none; -webkit-user-select: none; }
 .round, .row { display: inline-flex; align-items: center; background: #f6e9e4; color: var(--soft); }
-.phone svg { display: block; width: 240px; max-width: 100%; height: auto; } .phone .body { fill: #fdf6f2; stroke: #cdb3ab; stroke-width: 2; } .phone .text { stroke: #ead9d2; stroke-width: 6; } .phone .pill { fill: #f3e4de; stroke: none; } .phone .hit { fill: #fff; stroke: var(--deep); stroke-width: 2; } .phone .ink { stroke-width: 2.2; } .phone .ink[d*=".01"] { stroke-width: 3.6; }
 /* Bong bóng ở đáy màn hình, mũi tên chỉ xuống nút thật của Safari */
 .tip { display: none; } [data-tip] .tip { position: fixed; z-index: 5; left: 14px; right: 14px; bottom: 16px; display: block; padding: 13px 18px 42px; border: 1.5px solid #cf9aa5; border-radius: 20px; background: #fffaf7; color: var(--ink); text-wrap: balance; font-weight: 600; font-size: 16px; line-height: 1.35; text-align: center; box-shadow: 0 10px 30px rgb(112 62 76 / .3); }
 .tip svg { position: absolute; bottom: 9px; left: var(--at); width: 28px; height: 28px; margin-left: -14px; stroke-width: 2.4; }
@@ -53,6 +52,17 @@ nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 22px; marg
 [data-kind=inside] .inside { display: block; }
 [data-kind=iphone] #to-android, [data-kind=android] #to-iphone, [data-kind=desktop] #print { display: inline-block; }
 [data-bar=lines] .lines, [data-bar=dots] .dots, [data-bar=any] .any, [data-bar=share] .share { display: block; } [data-bar=lines] li.lines, [data-bar=dots] li.dots, [data-bar=any] li.any { display: grid; }
+[data-bar=share] li.share { display: grid; } [data-bar=pad] .pad { display: block; } [data-bar=pad] li.pad { display: grid; }
+[data-kind=android]:not([data-steps]) .android, [data-kind=done] :is(.ways, .use p) { display: none; }
+/* iPhone, iPad: các bước vừa một màn hình. Phải cuộn thì Safari thu nhỏ thanh địa chỉ và giấu mất nút cần bấm */
+.iphone li { grid-template-columns: 30px 1fr 40px; align-items: center; padding: 6px 0; } .iphone li b { padding: 0; } .iphone li:last-child { padding-bottom: 6px; }
+.ic { display: flex; width: 40px; height: 40px; align-items: center; justify-content: center; border-radius: 11px; background: #f6e9e4; } .ic [d*=".01"] { stroke-width: 3.6; }
+.iphone .link { display: block; text-align: center; padding-bottom: 0; min-height: 0; } .iphone .link[hidden] { display: none; }
+[data-kind=iphone] main { display: flex; flex-direction: column; padding-top: 18px; } [data-kind=iphone] header { display: flex; align-items: center; gap: 14px; text-align: left; } [data-kind=iphone] header p, [data-kind=iphone] .use p, [data-kind=iphone] .iphone h2 { display: none; }
+[data-kind=iphone] .logo { width: 56px; height: 56px; margin: 0; border-radius: 14px; } [data-kind=iphone] h1 { font-size: 23px; } [data-kind=iphone] .card { margin-top: 14px; padding: 8px 16px 14px; } [data-kind=iphone] ol { margin: 0; }
+[data-kind=iphone] .use { order: 1; margin-top: 14px; } [data-kind=iphone] .use .btn { margin-top: 0; background: transparent; border-color: var(--line); color: var(--ink); } [data-kind=iphone] :is(.note, nav) { order: 2; }
+[data-tip=pad] .tip { top: 12px; bottom: auto; left: auto; width: 380px; padding: 42px 18px 13px; } [data-tip=pad] .tip svg { top: 9px; bottom: auto; rotate: 180deg; } [data-tip=pad] .tip::after { display: none; } [data-tip=pad] { --at: 78%; } [data-tip=pad] main { padding: 120px 20px 32px; }
+.btn:disabled { opacity: .7; cursor: default; } .or { padding-top: 6px; }
 /* Trong Zalo, Facebook: mở bằng trình duyệt trước, dùng ngay là lựa chọn sau */
 [data-kind=inside] main { display: flex; flex-direction: column; } [data-kind=inside] .use { order: 1; } [data-kind=inside] :is(.note, nav) { order: 2; } [data-kind=inside] .use .btn { width: 100%; background: transparent; border-color: var(--line); color: var(--ink); } [data-kind=inside] .use p { display: none; }
 
@@ -68,6 +78,6 @@ nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 22px; marg
   html, body { background: #fff; } body { font-size: 12px; } main, [data-kind=desktop] main { max-width: none; padding: 0; } nav, .btn, .use { display: none !important; }
   .logo { width: 56px; height: 56px; margin-bottom: 8px; box-shadow: none; } [data-kind=desktop] h1 { font-size: 30px; }
   [data-kind=desktop] .ways { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; margin-top: 6mm; } [data-kind=desktop] .ways .card { margin: 0; padding: 5mm; break-inside: avoid; } [data-kind=desktop] .qr { grid-column: 1 / -1; }
-  .qr img { width: 58mm; margin: 1mm auto; } li { padding: 5px 0; } main { zoom: .88; } li p { font-size: 12px; } .pic { margin-top: 5px; } .round { width: 38px; height: 38px; } .row { min-height: 38px; padding: 4px 12px; font-size: 12px; } .note { margin-top: 4mm; font-size: 12px; } body { min-height: 0; } .tip { display: none !important; } .phone svg { width: 40mm; }
+  .qr img { width: 58mm; margin: 1mm auto; } li { padding: 5px 0; } main { zoom: .88; } li p { font-size: 12px; } .pic { margin-top: 5px; } .round { width: 38px; height: 38px; } .row { min-height: 38px; padding: 4px 12px; font-size: 12px; } .note { margin-top: 4mm; font-size: 12px; } body { min-height: 0; } .tip { display: none !important; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }

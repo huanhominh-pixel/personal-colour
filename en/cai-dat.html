@@ -26,7 +26,7 @@
 <main>
   <header>
     <img class="logo" src="icons/icon-192.png" alt="" width="96" height="96">
-    <h1><span>Get Personal Colour</span> <em>on your phone</em></h1>
+    <h1><span>Get Personal Colour</span> <em>on your home screen</em></h1>
     <p><span>Personal colour analysis from a photo.</span> <span>No account needed.</span></p>
   </header>
 
@@ -41,6 +41,8 @@
     <h2>Open in your browser first</h2>
     <p>You are viewing this inside a messaging app, where installing is not possible.</p>
     <a class="btn" id="chrome">Open in Chrome</a>
+    <a class="btn" id="safari1">Open in Safari</a>
+    <p class="or">If the button above does not work, follow these steps.</p>
     <ol>
       <li><div><b>Tap the menu button</b><p>It is usually three dots in a corner of the screen.</p></div><div class="pic"><span class="round"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg></span></div></li>
       <li><div><b>Choose to open in your browser</b><p>Use Safari on iPhone, or Chrome on Android.</p></div><div class="pic"><span class="row">Open in browser<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="m15 9-2 4-4 2 2-4z"/></svg></span></div></li>
@@ -57,19 +59,22 @@
 
     <section class="card iphone">
       <h2>iPhone and iPad</h2>
-      <p>The real buttons are in the browser bar, not on this page.</p>
       <ol>
-        <li class="v lines"><div><b>Tap the three-line button</b><p>It is at the left of the address bar, at the bottom of the screen. If the bar has shrunk, tap the address first.</p></div><div class="pic phone"><svg viewBox="0 0 240 100" aria-hidden="true"><path class="body" d="M14 0v74a22 22 0 0 0 22 22h168a22 22 0 0 0 22-22V0"/><path class="text" d="M40 12h160M40 26h110"/><rect class="pill" x="34" y="50" width="172" height="32" rx="16"/><path class="text" d="M88 66h64"/><circle class="hit" cx="52" cy="66" r="13"/><path class="ink" d="M46 61h12M46 66h12M46 71h7"/></svg></div></li>
-        <li class="v dots"><div><b>Tap the three-dot button</b><p>It is to the right of the address bar.</p></div><div class="pic phone"><svg viewBox="0 0 240 100" aria-hidden="true"><path class="body" d="M14 0v74a22 22 0 0 0 22 22h168a22 22 0 0 0 22-22V0"/><path class="text" d="M40 12h160M40 26h110"/><rect class="pill" x="34" y="50" width="172" height="32" rx="16"/><path class="text" d="M88 66h64"/><circle class="hit" cx="187" cy="66" r="13"/><path class="ink" d="M181 66h.01M187 66h.01M193 66h.01"/></svg></div></li>
-        <li class="v any"><div><b>Open the menu in the address bar</b><p>It is three lines on iOS 27 and three dots on iOS 26. Skip this step on older versions.</p></div><div class="pic phone"><svg viewBox="0 0 240 100" aria-hidden="true"><path class="body" d="M14 0v74a22 22 0 0 0 22 22h168a22 22 0 0 0 22-22V0"/><path class="text" d="M40 12h160M40 26h110"/><rect class="pill" x="34" y="50" width="172" height="32" rx="16"/><path class="text" d="M88 66h64"/><circle class="hit" cx="52" cy="66" r="13"/><path class="ink" d="M46 61h12M46 66h12M46 71h7"/><circle class="hit" cx="187" cy="66" r="13"/><path class="ink" d="M181 66h.01M187 66h.01M193 66h.01"/></svg></div></li>
-        <li><div><b>Tap Share</b><p class="v lines dots any">If this button is already in the browser bar, tap it directly.</p><p class="v share">The button is in the browser bar.</p></div><div class="pic"><span class="row"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14V3m0 0L8.5 6.5M12 3l3.5 3.5M8 10H6v11h12V10h-2"/></svg>Share</span></div></li>
-        <li><div><b>Choose Add to Home Screen</b><p class="v lines dots any">If you cannot see it, tap the down arrow to show more options.</p><p class="v share">Scroll down the list to find it.</p></div><div class="pic"><span class="row">Add to Home Screen<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/></svg></span></div></li>
-        <li><div><b>Tap Add</b><p>The button is in the top corner of the screen.</p></div><div class="pic"><span class="row app"><img src="icons/icon-192.png" alt="" width="30" height="30">Personal Colour<strong>Add</strong></span></div></li>
+        <li class="v lines"><b>Tap the three-line button</b><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h9"/></svg></span></li>
+        <li class="v dots"><b>Tap the three-dot button</b><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg></span></li>
+        <li class="v any"><b>Tap the three lines or three dots</b><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h9"/></svg></span></li>
+        <li><b>Tap Share</b><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14V3m0 0L8.5 6.5M12 3l3.5 3.5M8 10H6v11h12V10h-2"/></svg></span></li>
+        <li class="v lines dots pad any"><b>Tap the down arrow</b><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></li>
+        <li class="v share"><b>Scroll down the list</b><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></li>
+        <li><b>Choose Add to Home Screen</b><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/></svg></span></li>
+        <li><b>Tap Add</b><img class="ic" src="icons/icon-192.png" alt="" width="40" height="40"></li>
       </ol>
+      <a class="link" id="safari">Button missing? Reopen in Safari</a>
     </section>
 
     <section class="card android">
       <h2>Android</h2>
+      <p id="slow" hidden>If it is already installed, look for the Personal Colour icon on your device. If not, follow these three steps.</p>
       <a class="btn" id="chrome2" hidden>Open in Chrome</a>
       <ol>
         <li><div><b>Tap the three-dot menu</b><p>The button is in the top corner of Chrome.</p></div><div class="pic"><span class="round"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v.01M12 12v.01M12 19v.01"/></svg></span></div></li>
@@ -87,7 +92,7 @@
     <a class="link" href="cai-dat.html" hreflang="vi" lang="vi">Tiếng Việt</a>
   </nav>
 </main>
-<div class="tip" id="tip" role="note"><p class="v lines">Tap the three-line button in the bar just below</p><p class="v dots">Tap the three-dot button in the bar just below</p><p class="v share">Tap the Share button in the bar just below</p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m0 0-6-6m6 6 6-6"/></svg></div>
+<div class="tip" id="tip" role="note"><p class="v lines">Start here: tap the three lines</p><p class="v dots">Start here: tap the three dots</p><p class="v share">Start here: tap the Share button</p><p class="v pad">Start in the top bar: tap the Share button</p><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m0 0-6-6m6 6 6-6"/></svg></div>
 <script type="module" src="en/cai-dat.js"></script>
 </body>
 </html>
