@@ -1,4 +1,4 @@
-// Từ số đo và câu trả lời ra kết quả đã kiểm tra. Dùng chung cho sáu tab, hàng chờ và báo cáo.
+// Từ số đo và câu trả lời ra kết quả đã kiểm tra. Dùng chung cho bảy tab, hàng chờ và báo cáo.
 import { classify } from './color.js';
 import { suggest } from './drape.js';
 import { check, applyReview } from './check.js';

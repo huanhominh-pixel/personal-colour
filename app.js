@@ -1,4 +1,4 @@
-// Điều khiển chính: nạp ảnh, tìm khuôn mặt, đặt điểm đo, cân trắng, mở sáu tab, rà soát và xuất báo cáo.
+// Điều khiển chính: nạp ảnh, tìm khuôn mặt, đặt điểm đo, cân trắng, mở bảy tab, rà soát và xuất báo cáo.
 import { whiteBalance, measure, toLinear } from './color.js';
 import { SEASONS } from './seasons.js';
 import { hueOf, hexOfLab, vn } from './indices.js';

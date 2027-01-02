@@ -1,0 +1,32 @@
+Ảnh trang sức, đá, giày và đồng hồ. Đã cắt vuông. Giày có tệp -m.jpg là vùng được nhuộm thử theo bảng màu.
+Ảnh minh họa màu và kiểu, không xác nhận chất liệu kim loại hay loại đá, không phải quảng cáo cho hãng nào.
+
+vang-nho: Atul Mohan, Unsplash
+vang-vua: Cat Han, Unsplash
+vang-lon, hong-nho, hong-vua, hong-lon, bac-lon: Prahant Studio, Unsplash
+bac-nho: Anazia Jewels, Unsplash
+bac-vua: Segal Jewelry, Unsplash
+da-sang: Noemi Jimenez, Unsplash
+da-trong: Basic Productions, Unsplash
+da-am: Anthony Calandrelli, Unsplash
+da-lanh: Cord Allman, Unsplash
+da-diu: Chandra Oh, Unsplash
+da-sau: Muna Abudhair, Unsplash
+giay-bet: ALOK DAS, Pexels, https://www.pexels.com/photo/14706989/
+giay-khoi: kaboompics, Pexels, https://www.pexels.com/photo/6920411/
+giay-got: Valentin Ivantsov, Pexels, https://www.pexels.com/photo/39316280/
+giay-the-thao: José Martin Segura Benites, Pexels, https://www.pexels.com/photo/27008321/
+giay-vang: Engin Akyurt, Pexels, https://www.pexels.com/photo/39457494/
+giay-bac: Engin Akyurt, Pexels, https://www.pexels.com/photo/39457483/
+dh-vang-ngay: Shuttercraftsman, Pexels, https://www.pexels.com/photo/34203400/
+dh-vang-so: Kader D. Kahraman, Pexels, https://www.pexels.com/photo/10557834/
+dh-vang-tiec: Michael Peter Curry, Pexels, https://www.pexels.com/photo/40041227/
+dh-vang-choi: Akshar Dave, Pexels, https://www.pexels.com/photo/11780447/
+dh-hong-ngay: Esra Afşar, Pexels, https://www.pexels.com/photo/14410757/
+dh-hong-so: THE 5TH, Pexels, https://www.pexels.com/photo/179909/
+dh-hong-tiec: Esra Afşar, Pexels, https://www.pexels.com/photo/14411133/
+dh-bac-ngay: Vinay Mayekar, Pexels, https://www.pexels.com/photo/40479307/
+dh-bac-so: Olga Kovalski, Pexels, https://www.pexels.com/photo/20022436/
+dh-bac-tiec: Wallace Chuck, Pexels, https://www.pexels.com/photo/20197657/
+dh-bac-choi: Brunxs, Pexels, https://www.pexels.com/photo/33524465/
+dh-the-thao: Sardwim, Pexels, https://www.pexels.com/photo/32452826/

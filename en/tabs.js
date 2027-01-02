@@ -1,9 +1,9 @@
-// Sáu tab phân tích. Mỗi lần dữ liệu đổi thì vẽ lại tab đang mở và trả con trỏ về đúng nút vừa bấm.
+// Bảy tab phân tích. Mỗi lần dữ liệu đổi thì vẽ lại tab đang mở và trả con trỏ về đúng nút vừa bấm.
 import { SEASONS, TESTS, GOALS, TRAITS, colorsOf, messageColor, lookFor } from './seasons.js';
 import { el, duo, WEB } from './dom.js';
 import { nearStyle } from './palettes.js';
 import { adviceOf } from './analysis.js';
-import { fabricBlock } from './fabric.js';
+import { teaser, wardrobe } from './tu-do.js';
 import { AXES } from './drape.js';
 import { EVIDENCE } from './evidence.js';
 import { LEVEL_NAMES, CASE_NAMES } from './check.js';
@@ -48,15 +48,17 @@ export function renderTabs(root, act) {
       const wear = (list, tag, key) => el('div', { className: 'tiles tap fit', style: fit(list.length) }, ...list.map((x) => press(btn(`${key}:${x.name}`, { disabled: !c.layer, onclick: () => act.stage({ ...x, side: tag }, c.stage.b) }, tint(x.hex), el('b', { textContent: x.name }), el('small', { textContent: x.hex })), c.stage?.a.hex === x.hex && c.stage.a.side === tag)));
       return [duo('h1', headline(checked, checked.confidence).replace(', ', ', |').replace(/^([^,|]+) ([^ ,|]+)$/, '$1 |$2')), p(summary(c.m, checked, c.tests), 'lead'),
         words([['Certainty', LEVEL_NAMES[checked.confidence]], ['Warm–cool', t1], ['Light–deep', t2], ['Clear–soft', t3]]),
+        teaser(c, checked.primary, () => go(1, true)),
         ...(['open', 'low'].includes(checked.confidence) ? near(c, checked, act) : []),
         h3('Colours on the client’s face'), tiles(faceColors(c.m, c.tests), true),
         h3(`Wear near the face, ${s.name} palette`), p('Select a colour to try it on the photo.'), wear([...s.face, ...s.accent, ...s.more], s.name, 'near'),
         el('div', { className: 'halves' }, el('div', {}, h3('Everyday neutrals'), wear(s.base, s.name, 'base')), el('div', {}, h3('Keep away from the face'), wear(s.avoid, 'Keep away from the face', 'far'))),
         h3(`Can be borrowed from ${b.name}`), p('The second-closest sub-season. Try these on skin before wearing them.'), wear(b.face, b.name, 'lend'),
         el('div', { className: 'btns' }, btn('pal', { className: 'btn small line', textContent: `Full ${s.name} palette`, onclick: () => act.palette(checked.primary) }), btn('duel', { className: 'btn small line', textContent: `Compare ${s.name} and ${b.name}`, onclick: () => act.palette(`${checked.primary}~${checked.secondary}`) })),
-        el('div', { className: 'act' }, el('p', { textContent: todo ? todo.action : `Compare ${SEASONS[checked.primary].name} and ${SEASONS[checked.secondary].name} drapes in daylight to confirm.` }), btn('go3', { className: 'btn', textContent: 'Open the drapes', onclick: () => go(3, true) })),
+        el('div', { className: 'act' }, el('p', { textContent: todo ? todo.action : `Compare ${SEASONS[checked.primary].name} and ${SEASONS[checked.secondary].name} drapes in daylight to confirm.` }), btn('go3', { className: 'btn', textContent: 'Open the drapes', onclick: () => go(4, true) })),
         h3('Results of tests on real skin'), p('Real fabric tests carry more weight than the photo. Changing an answer recalculates the conclusion at once. The hair group is estimated from the photo, so correct it if needed.'), el('div', { style: 'margin-top:20px' }, asks(TESTS, c.tests, (k, v) => act.set({ tests: { ...c.tests, [k]: v } })))];
     }],
+    ['Wardrobe', (c, a) => wardrobe(c, a.checked.primary, act)],
     ['Three axes', (c, { result, checked }) => {
       const s = [SEASONS[checked.primary], SEASONS[checked.secondary]], names = { left: 'Left cheek', right: 'Right cheek', forehead: 'Forehead', neck: 'Neck' }, list = Object.entries(names).filter(([k]) => c.m.regions[k]).map(([k, name]) => ({ name, lab: c.m.regions[k], hex: hexOfLab(c.m.regions[k]) }));
       const rank = ranking(c.m, c.tests), far = ['warm–cool', 'light–deep', 'clear–soft'].map((n, i) => [n, Math.abs(s[0].at[i] - s[1].at[i])]).sort((x, y) => y[1] - x[1])[0][0];
@@ -92,7 +94,6 @@ export function renderTabs(root, act) {
       const { checked } = a, said = adviceOf(c, a), id = checked.primary, k = contrastOf(c.m, c.tests), g = c.goals, mc = g.trait && messageColor(id, g.trait), full = Object.keys(GOALS).every((x) => g[x]), look = full && lookFor(id, g), all = colorsOf(id);
       return [h2('Four outfits |on the client’s own photo'), p('The garment shows the near-face colour. The strip below shows the neutral, near-face and accent colours.'),
         el('div', { className: 'outfits' }, ...outfitsFor(id).map((o) => btn('fit:' + o.name, { onclick: () => act.stage({ ...o.near, side: o.name }, act.client().stage.b) }, c.layer ? act.thumb(o.near.hex) : tint(o.near.hex), el('span', { className: 'strip' }, tint(o.main.hex), tint(o.near.hex), tint(o.accent.hex)), el('b', { textContent: o.name }), el('small', { textContent: `${o.near.name}, ${o.main.name.toLowerCase()} neutral, ${o.accent.name.toLowerCase()} accent` })))),
-        h3(`Fabrics for ${SEASONS[id].name}`), p('Tap a colour to dye the four swatches. The top in the large photo changes to the same colour. Matching fabrics to sub-seasons is a professional convention.'), fabricBlock(id, { hex: c.stage?.a.hex, need: c.need }, (x) => act.stage({ ...x, side: SEASONS[id].name }, act.client().stage.b, 'a', false), (need) => act.set({ need })),
         h3('Makeup map'), p('Colour codes to compare at the beauty counter. This is professional convention, so test on skin before buying.'),
         el('div', { className: 'makeup' }, ...makeupFor(id, c.m).map((r) => el('div', {}, el('div', {}, el('b', { textContent: r.name }), el('p', { textContent: r.note })), tiles(r.shades)))),
         h3('Which trait should people notice first?'), p('The client chooses the trait. The app does not infer personality from the face or the sub-season. Colour associations are general tendencies and can vary from person to person.'),

@@ -1,9 +1,9 @@
-// Sáu tab phân tích. Mỗi lần dữ liệu đổi thì vẽ lại tab đang mở và trả con trỏ về đúng nút vừa bấm.
+// Bảy tab phân tích. Mỗi lần dữ liệu đổi thì vẽ lại tab đang mở và trả con trỏ về đúng nút vừa bấm.
 import { SEASONS, TESTS, GOALS, TRAITS, colorsOf, messageColor, lookFor } from './seasons.js';
 import { el, duo, WEB } from './dom.js';
 import { nearStyle } from './palettes.js';
 import { adviceOf } from './analysis.js';
-import { fabricBlock } from './fabric.js';
+import { teaser, wardrobe } from './tu-do.js';
 import { AXES } from './drape.js';
 import { EVIDENCE } from './evidence.js';
 import { LEVEL_NAMES, CASE_NAMES } from './check.js';
@@ -48,15 +48,17 @@ export function renderTabs(root, act) {
       const wear = (list, tag, key) => el('div', { className: 'tiles tap fit', style: fit(list.length) }, ...list.map((x) => press(btn(`${key}:${x.name}`, { disabled: !c.layer, onclick: () => act.stage({ ...x, side: tag }, c.stage.b) }, tint(x.hex), el('b', { textContent: x.name }), el('small', { textContent: x.hex })), c.stage?.a.hex === x.hex && c.stage.a.side === tag)));
       return [duo('h1', headline(checked, checked.confidence).replace(', ', ', |').replace(/^([^,|]+) ([^ ,|]+)$/, '$1 |$2')), p(summary(c.m, checked, c.tests), 'lead'),
         words([['Độ chắc', LEVEL_NAMES[checked.confidence]], ['Ấm lạnh', t1], ['Sáng sâu', t2], ['Trong dịu', t3]]),
+        teaser(c, checked.primary, () => go(1, true)),
         ...(['open', 'low'].includes(checked.confidence) ? near(c, checked, act) : []),
         h3('Màu trên gương mặt khách'), tiles(faceColors(c.m, c.tests), true),
         h3(`Nên đặt gần mặt, bảng ${s.name}`), p('Bấm một màu để mặc thử lên ảnh.'), wear([...s.face, ...s.accent, ...s.more], s.name, 'near'),
         el('div', { className: 'halves' }, el('div', {}, h3('Màu nền hằng ngày'), wear(s.base, s.name, 'base')), el('div', {}, h3('Để xa mặt'), wear(s.avoid, 'Để xa mặt', 'far'))),
         h3(`Có thể mượn từ ${b.name}`), p('Nhánh gần thứ hai. Thử trên da trước khi dùng.'), wear(b.face, b.name, 'lend'),
         el('div', { className: 'btns' }, btn('pal', { className: 'btn small line', textContent: `Bảng ${s.name} đầy đủ`, onclick: () => act.palette(checked.primary) }), btn('duel', { className: 'btn small line', textContent: `So ${s.name} với ${b.name}`, onclick: () => act.palette(`${checked.primary}~${checked.secondary}`) })),
-        el('div', { className: 'act' }, el('p', { textContent: todo ? todo.action : `So khăn của ${SEASONS[checked.primary].name} với ${SEASONS[checked.secondary].name} dưới ánh sáng ban ngày để xác nhận.` }), btn('go3', { className: 'btn', textContent: 'Mở khăn thử', onclick: () => go(3, true) })),
+        el('div', { className: 'act' }, el('p', { textContent: todo ? todo.action : `So khăn của ${SEASONS[checked.primary].name} với ${SEASONS[checked.secondary].name} dưới ánh sáng ban ngày để xác nhận.` }), btn('go3', { className: 'btn', textContent: 'Mở khăn thử', onclick: () => go(4, true) })),
         h3('Kết quả thử trên da thật'), p('Thử vải thật được tính nặng hơn ảnh. Đổi câu trả lời thì kết luận tính lại ngay. Nhóm tóc do máy đoán từ ảnh, sửa nếu sai.'), el('div', { style: 'margin-top:20px' }, asks(TESTS, c.tests, (k, v) => act.set({ tests: { ...c.tests, [k]: v } })))];
     }],
+    ['Tủ đồ', (c, a) => wardrobe(c, a.checked.primary, act)],
     ['Ba trục', (c, { result, checked }) => {
       const s = [SEASONS[checked.primary], SEASONS[checked.secondary]], names = { left: 'Má trái', right: 'Má phải', forehead: 'Trán', neck: 'Cổ' }, list = Object.entries(names).filter(([k]) => c.m.regions[k]).map(([k, name]) => ({ name, lab: c.m.regions[k], hex: hexOfLab(c.m.regions[k]) }));
       const rank = ranking(c.m, c.tests), far = ['ấm lạnh', 'sáng sâu', 'trong dịu'].map((n, i) => [n, Math.abs(s[0].at[i] - s[1].at[i])]).sort((x, y) => y[1] - x[1])[0][0];
@@ -92,7 +94,6 @@ export function renderTabs(root, act) {
       const { checked } = a, said = adviceOf(c, a), id = checked.primary, k = contrastOf(c.m, c.tests), g = c.goals, mc = g.trait && messageColor(id, g.trait), full = Object.keys(GOALS).every((x) => g[x]), look = full && lookFor(id, g), all = colorsOf(id);
       return [h2('Bốn bộ phối |trên chính ảnh của khách'), p('Màu áo trong ảnh là màu gần mặt. Dải dưới là nền, gần mặt và nhấn.'),
         el('div', { className: 'outfits' }, ...outfitsFor(id).map((o) => btn('fit:' + o.name, { onclick: () => act.stage({ ...o.near, side: o.name }, act.client().stage.b) }, c.layer ? act.thumb(o.near.hex) : tint(o.near.hex), el('span', { className: 'strip' }, tint(o.main.hex), tint(o.near.hex), tint(o.accent.hex)), el('b', { textContent: o.name }), el('small', { textContent: `${o.near.name}, nền ${o.main.name.toLowerCase()}, nhấn ${o.accent.name.toLowerCase()}` })))),
-        h3(`Chất liệu hợp với ${SEASONS[id].name}`), p('Bấm một màu để nhuộm thử bốn mẫu vải. Áo trong ảnh lớn đổi theo cùng màu. Ghép vải với nhánh là quy ước nghề.'), fabricBlock(id, { hex: c.stage?.a.hex, need: c.need }, (x) => act.stage({ ...x, side: SEASONS[id].name }, act.client().stage.b, 'a', false), (need) => act.set({ need })),
         h3('Bản đồ trang điểm'), p('Mã màu để đối chiếu tại quầy. Đây là quy ước nghề, thử trên da trước khi mua.'),
         el('div', { className: 'makeup' }, ...makeupFor(id, c.m).map((r) => el('div', {}, el('div', {}, el('b', { textContent: r.name }), el('p', { textContent: r.note })), tiles(r.shades)))),
         h3('Khách muốn người khác cảm nhận nét nào trước?'), p('Nét tính cách do khách chọn. Ứng dụng không suy ra tính cách từ gương mặt hay từ nhánh màu. Liên tưởng màu là xu hướng chung, có thể khác ở từng người.'),
