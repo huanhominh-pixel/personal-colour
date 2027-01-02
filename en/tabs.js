@@ -3,6 +3,7 @@ import { SEASONS, TESTS, GOALS, TRAITS, colorsOf, messageColor, lookFor } from '
 import { el, duo, WEB } from './dom.js';
 import { nearStyle } from './palettes.js';
 import { adviceOf } from './analysis.js';
+import { fabricBlock } from './fabric.js';
 import { AXES } from './drape.js';
 import { EVIDENCE } from './evidence.js';
 import { LEVEL_NAMES, CASE_NAMES } from './check.js';
@@ -91,6 +92,7 @@ export function renderTabs(root, act) {
       const { checked } = a, said = adviceOf(c, a), id = checked.primary, k = contrastOf(c.m, c.tests), g = c.goals, mc = g.trait && messageColor(id, g.trait), full = Object.keys(GOALS).every((x) => g[x]), look = full && lookFor(id, g), all = colorsOf(id);
       return [h2('Four outfits |on the client’s own photo'), p('The garment shows the near-face colour. The strip below shows the neutral, near-face and accent colours.'),
         el('div', { className: 'outfits' }, ...outfitsFor(id).map((o) => btn('fit:' + o.name, { onclick: () => act.stage({ ...o.near, side: o.name }, act.client().stage.b) }, c.layer ? act.thumb(o.near.hex) : tint(o.near.hex), el('span', { className: 'strip' }, tint(o.main.hex), tint(o.near.hex), tint(o.accent.hex)), el('b', { textContent: o.name }), el('small', { textContent: `${o.near.name}, ${o.main.name.toLowerCase()} neutral, ${o.accent.name.toLowerCase()} accent` })))),
+        h3(`Fabrics for ${SEASONS[id].name}`), p('Tap a colour to dye the four swatches. The top in the large photo changes to the same colour. Matching fabrics to sub-seasons is a professional convention.'), fabricBlock(id, { hex: c.stage?.a.hex, need: c.need }, (x) => act.stage({ ...x, side: SEASONS[id].name }, act.client().stage.b, 'a', false), (need) => act.set({ need })),
         h3('Makeup map'), p('Colour codes to compare at the beauty counter. This is professional convention, so test on skin before buying.'),
         el('div', { className: 'makeup' }, ...makeupFor(id, c.m).map((r) => el('div', {}, el('div', {}, el('b', { textContent: r.name }), el('p', { textContent: r.note })), tiles(r.shades)))),
         h3('Which trait should people notice first?'), p('The client chooses the trait. The app does not infer personality from the face or the sub-season. Colour associations are general tendencies and can vary from person to person.'),

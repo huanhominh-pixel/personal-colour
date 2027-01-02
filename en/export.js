@@ -2,8 +2,9 @@
 import { AXES } from './drape.js';
 import { outfitsFor } from './look.js';
 import { drawDrape } from './segment.js';
-import { buildReport } from './report-file.js';
+import { buildReport, clothsFor } from './report-file.js';
 import { toPdf } from './pdf.js';
+import { clothUrl } from './fabric.js';
 
 const uri = (blob) => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = () => no(r.error); r.readAsDataURL(blob); });
 let fonts;
@@ -19,7 +20,9 @@ export async function makeReport(c, a) {
   // Không tách được trang phục thì báo cáo dùng ô màu thay ảnh đổi màu áo
   if (c.layer) for (const x of AXES) for (const p of x.pairs.slice(0, 2)) for (const k of [p.a, p.b]) { images[k.hex] = jpeg(c.layer, k.hex, 340); await pause(); }
   if (c.layer) for (const o of outfitsFor(a.checked.primary)) { images[o.near.hex] ??= jpeg(c.layer, o.near.hex, 340); await pause(); }
-  return buildReport({ label: c.label, age: c.age, date: new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }), worn: !!c.layer?.usable, photo: c.layer ? jpeg(c.layer, null, 700) : plain(), images,
+  // Ảnh vải không tải được thì báo cáo dùng ô màu
+  const cloths = {}; for (const { tex, hex, width } of clothsFor(a.checked.primary)) { try { cloths[tex + hex] ??= await clothUrl(tex, hex, width); } catch (e) { console.error(e); } await pause(); }
+  return buildReport({ label: c.label, age: c.age, date: new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }), worn: !!c.layer?.usable, photo: c.layer ? jpeg(c.layer, null, 700) : plain(), images, cloths,
     drapes: c.drapes, m: c.m, result: a.result, checked: a.checked, reviewed: a.reviewed, goals: Object.keys(c.goals || {}).length === 4 ? c.goals : undefined, expert: c.expert, font: await loadFonts() });
 }
 

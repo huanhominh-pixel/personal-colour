@@ -6,6 +6,7 @@ import { labOfHex, chromaOf, vn } from './indices.js';
 import { toLinear } from './color.js';
 import { STARS_NOTE, starList, slug, readCredits } from './stars.js';
 import { el, duo, mini, tint, WEB } from './dom.js';
+import { fabricPage, fabricPicker, FABRIC_NOTE } from './fabric.js';
 
 export const FAMILIES = [
   ['Mùa Xuân', ['xuan_sang', 'xuan_am', 'xuan_trong'], 'Ấm và tươi. Màu trông như có nắng.'],
@@ -117,6 +118,7 @@ export function renderPalettes(root, page, open) {
       h('h2', 'Mười hai màu |nên dùng.'), grid(fullPalette(a), 'six tall'),
       el('div', { className: 'halves' }, el('div', {}, h('h3', 'Điểm nhấn'), grid([...s.accent, ...s.more])), el('div', {}, h('h3', 'Màu nền'), grid(s.base))),
       h('h2', 'Cách |mặc.'), h('p', t.text), el('div', { className: 'combos' }, ...combosFor(a, t.contrast.endsWith('cao') ? 'high' : t.contrast.endsWith('thấp') ? 'low' : 'medium').map((x) => el('div', {}, el('div', {}, tint(x.top.hex), tint(x.base.hex)), h('b', `${x.top.name}, ${x.base.name.toLowerCase()}`)))),
+      el('h2', { id: 'vai' }, el('span', { className: 'run', textContent: 'Chất liệu' }), ' ', el('em', { textContent: 'nên chọn.' })), h('p', 'Bấm một màu để nhuộm thử cả bốn mẫu. Ba mẫu đầu hợp với nhánh này, mẫu cuối để đối chiếu.'), fabricPicker(a), el('p', { className: 'source', textContent: FABRIC_NOTE }), link('Xem cả mười hai nhánh và nguồn gốc sợi', () => open('vai')),
       h('h2', 'Màu |để xa mặt.'), h('p', 'Nếu thích, dùng ở quần, giày hoặc túi.'), el('div', { className: 'tiles six tall far-list' }, ...farColors(a).map((x) => { const w = whyFar(a, x); return el('div', {}, tint(x.hex), h('b', x.name), h('small', x.hex), h('p', `${w.reason}.${w.swap ? ` Thay bằng ${w.swap.name.toLowerCase()}.` : ''}`)); })),
       h('h2', 'Năm món |cần chọn đúng màu.'), el('dl', { className: 'essentials' }, ...essentials(a).map(([k, v]) => el('div', {}, h('dt', k), h('dd', v)))),
       h('h2', 'Lỗi |thường gặp.'), el('ul', { className: 'plain' }, ...mistakes(a).map((x) => h('li', x))),
@@ -127,6 +129,8 @@ export function renderPalettes(root, page, open) {
   } else if (page === 'bang') {
     root.replaceChildren(tag('Mười hai nhánh, mỗi nhánh mười hai màu'), title('Bảng |màu.'), el('p', { className: 'lead', textContent: 'Mỗi nhánh có mười hai màu nên dùng, nhóm nên để xa mặt, gợi ý son và cách phối. Đây là quy ước nghề, dùng để đối chiếu và tập nhận màu.' }),
       ...FAMILIES.map(([name, ids, line]) => el('section', { className: 'family' }, h('h2', name.replace(' ', ' |') + '.'), h('p', line), el('div', { className: 'cards' }, ...ids.map((id) => card(id, open))))));
+  } else if (page === 'vai') {
+    root.replaceChildren(tag('Màu và chất liệu'), title('Chọn vải |theo màu của bạn.'), el('p', { className: 'lead', textContent: 'Cùng một màu, đổi bề mặt vải là màu trông khác đi. Mỗi nhánh có ba loại vải nên tìm và một bề mặt nên để xa mặt.' }), ...fabricPage((id, at) => { open(id); document.getElementById(at)?.scrollIntoView(); }));
   } else if (page === 'so-sanh') {
     root.replaceChildren(tag('So sánh nhánh màu'), title('Thật ra |là nhánh nào?'), el('p', { className: 'lead', textContent: 'Hai nhánh cạnh nhau rất dễ nhầm. Mỗi cặp dưới đây có trục quyết định và hai màu vải để phân định.' }), el('div', { className: 'pairlist' }, ...PAIRS.map((p) => pair(p, open))));
   } else if (page === 'sao') {

@@ -6,6 +6,7 @@ import { labOfHex, chromaOf, vn } from './indices.js';
 import { toLinear } from './color.js';
 import { STARS_NOTE, starList, slug, readCredits } from './stars.js';
 import { el, duo, mini, tint, WEB } from './dom.js';
+import { fabricPage, fabricPicker, FABRIC_NOTE } from './fabric.js';
 
 export const FAMILIES = [
   ['Spring palettes', ['xuan_sang', 'xuan_am', 'xuan_trong'], 'Warm and fresh. Colours that seem touched by sunlight.'],
@@ -117,6 +118,7 @@ export function renderPalettes(root, page, open) {
       h('h2', 'Twelve colours |to wear.'), grid(fullPalette(a), 'six tall'),
       el('div', { className: 'halves' }, el('div', {}, h('h3', 'Accents'), grid([...s.accent, ...s.more])), el('div', {}, h('h3', 'Neutrals'), grid(s.base))),
       h('h2', 'How |to wear them.'), h('p', t.text), el('div', { className: 'combos' }, ...combosFor(a, t.contrast.startsWith('high') ? 'high' : t.contrast.startsWith('low') ? 'low' : 'medium').map((x) => el('div', {}, el('div', {}, tint(x.top.hex), tint(x.base.hex)), h('b', `${x.top.name}, ${x.base.name.toLowerCase()}`)))),
+      el('h2', { id: 'vai' }, el('span', { className: 'run', textContent: 'Fabrics' }), ' ', el('em', { textContent: 'to choose.' })), h('p', 'Tap a colour to dye all four swatches. The first three suit this sub-season, and the last is there for comparison.'), fabricPicker(a), el('p', { className: 'source', textContent: FABRIC_NOTE }), link('See all twelve sub-seasons and where fibres come from', () => open('vai')),
       h('h2', 'Colours |to keep away from the face.'), h('p', 'If you love them, wear them as trousers, shoes or bags.'), el('div', { className: 'tiles six tall far-list' }, ...farColors(a).map((x) => { const w = whyFar(a, x); return el('div', {}, tint(x.hex), h('b', x.name), h('small', x.hex), h('p', `${w.reason}.${w.swap ? ` Use ${w.swap.name.toLowerCase()} instead.` : ''}`)); })),
       h('h2', 'Five items |worth getting right.'), el('dl', { className: 'essentials' }, ...essentials(a).map(([k, v]) => el('div', {}, h('dt', k), h('dd', v)))),
       h('h2', 'Common |mistakes.'), el('ul', { className: 'plain' }, ...mistakes(a).map((x) => h('li', x))),
@@ -127,6 +129,8 @@ export function renderPalettes(root, page, open) {
   } else if (page === 'bang') {
     root.replaceChildren(tag('Twelve sub-seasons, twelve colours each'), title('Colour |palettes.'), el('p', { className: 'lead', textContent: 'Each sub-season has twelve colours to wear, a group to keep away from the face, lipstick ideas and pairing guidance. These are professional conventions, for comparison and for training the eye.' }),
       ...FAMILIES.map(([name, ids, line]) => el('section', { className: 'family' }, h('h2', name.replace(' ', ' |') + '.'), h('p', line), el('div', { className: 'cards' }, ...ids.map((id) => card(id, open))))));
+  } else if (page === 'vai') {
+    root.replaceChildren(tag('Colour and fabric'), title('Choose fabric |for your colours.'), el('p', { className: 'lead', textContent: 'Change the surface and the same colour looks different. Each sub-season has three fabrics to look for and one surface to keep away from the face.' }), ...fabricPage((id, at) => { open(id); document.getElementById(at)?.scrollIntoView(); }));
   } else if (page === 'so-sanh') {
     root.replaceChildren(tag('Compare sub-seasons'), title('Which sub-season |is it really?'), el('p', { className: 'lead', textContent: 'Neighbouring sub-seasons are easy to confuse. Each pair below has a deciding axis and two fabric colours that tell them apart.' }), el('div', { className: 'pairlist' }, ...PAIRS.map((p) => pair(p, open))));
   } else if (page === 'sao') {

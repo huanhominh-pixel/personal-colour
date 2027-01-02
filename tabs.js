@@ -3,6 +3,7 @@ import { SEASONS, TESTS, GOALS, TRAITS, colorsOf, messageColor, lookFor } from '
 import { el, duo, WEB } from './dom.js';
 import { nearStyle } from './palettes.js';
 import { adviceOf } from './analysis.js';
+import { fabricBlock } from './fabric.js';
 import { AXES } from './drape.js';
 import { EVIDENCE } from './evidence.js';
 import { LEVEL_NAMES, CASE_NAMES } from './check.js';
@@ -91,6 +92,7 @@ export function renderTabs(root, act) {
       const { checked } = a, said = adviceOf(c, a), id = checked.primary, k = contrastOf(c.m, c.tests), g = c.goals, mc = g.trait && messageColor(id, g.trait), full = Object.keys(GOALS).every((x) => g[x]), look = full && lookFor(id, g), all = colorsOf(id);
       return [h2('Bốn bộ phối |trên chính ảnh của khách'), p('Màu áo trong ảnh là màu gần mặt. Dải dưới là nền, gần mặt và nhấn.'),
         el('div', { className: 'outfits' }, ...outfitsFor(id).map((o) => btn('fit:' + o.name, { onclick: () => act.stage({ ...o.near, side: o.name }, act.client().stage.b) }, c.layer ? act.thumb(o.near.hex) : tint(o.near.hex), el('span', { className: 'strip' }, tint(o.main.hex), tint(o.near.hex), tint(o.accent.hex)), el('b', { textContent: o.name }), el('small', { textContent: `${o.near.name}, nền ${o.main.name.toLowerCase()}, nhấn ${o.accent.name.toLowerCase()}` })))),
+        h3(`Chất liệu hợp với ${SEASONS[id].name}`), p('Bấm một màu để nhuộm thử bốn mẫu vải. Áo trong ảnh lớn đổi theo cùng màu. Ghép vải với nhánh là quy ước nghề.'), fabricBlock(id, { hex: c.stage?.a.hex, need: c.need }, (x) => act.stage({ ...x, side: SEASONS[id].name }, act.client().stage.b, 'a', false), (need) => act.set({ need })),
         h3('Bản đồ trang điểm'), p('Mã màu để đối chiếu tại quầy. Đây là quy ước nghề, thử trên da trước khi mua.'),
         el('div', { className: 'makeup' }, ...makeupFor(id, c.m).map((r) => el('div', {}, el('div', {}, el('b', { textContent: r.name }), el('p', { textContent: r.note })), tiles(r.shades)))),
         h3('Khách muốn người khác cảm nhận nét nào trước?'), p('Nét tính cách do khách chọn. Ứng dụng không suy ra tính cách từ gương mặt hay từ nhánh màu. Liên tưởng màu là xu hướng chung, có thể khác ở từng người.'),

@@ -1,0 +1,17 @@
+Ảnh bề mặt vải. Tất cả đã cắt, chuyển sang xám và đổi màu trong ứng dụng.
+Tên tệp chỉ loại bề mặt, không xác nhận thành phần sợi.
+
+bong.jpg: Tetiana Shyshkina, Unsplash, https://unsplash.com/photos/K21FAXd2lws
+cheo.jpg: Victor Volkov, Unsplash, https://unsplash.com/photos/t3mSDMjd9ZY
+soi.jpg: Victor Volkov, Unsplash, https://unsplash.com/photos/t3mSDMjd9ZY
+dom.jpg: Pexels, https://www.pexels.com/photo/6045247/
+gac.jpg: Ekaterina Grosheva, Unsplash, https://unsplash.com/photos/3ZmngTqbaYQ
+jean.jpg: Junko Nakase, Unsplash, https://unsplash.com/photos/Q-72wa9-7Dg
+lanh.jpg: Pexels, https://www.pexels.com/photo/34860704/
+len.jpg: Heather Ford, Unsplash, https://unsplash.com/photos/Tw9iB8TGRGI
+nhung.jpg: Prahant Studio, Unsplash, https://unsplash.com/photos/4ASMqSqwukk
+satin.jpg: Kateryna Hliznitsova, Unsplash, https://unsplash.com/photos/pjrPWwwYx1I
+tam.jpg: Pexels, https://www.pexels.com/photo/6276044/
+tho.jpg: Vitalijs Barilo, Unsplash, https://unsplash.com/photos/azMZaQCUyV8
+tron.jpg: Victor Volkov, Unsplash, https://unsplash.com/photos/XnGRUHkAoqg
+voan.jpg: OneYard Fabric, Pexels, https://www.pexels.com/photo/15384171/

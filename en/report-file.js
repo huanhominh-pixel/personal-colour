@@ -9,6 +9,7 @@ import { bindHtml } from './lines.js';
 import { hueOf, chromaOf, itaOf, itaGroup, deltaE, labOfHex, hexOfLab, ranking, sensitivity, vn } from './indices.js';
 import { contrastOf, toneOf, hairLab, guideFor, combosFor, headline, summary } from './guide.js';
 import { faceColors, traitsOf, labWords, outfitsFor, makeupFor } from './look.js';
+import { NEEDS, TRY, fabricsOf } from './fabric.js';
 import { esc, seasonWheel, huePlane, lightnessLadder, axes, rankBars, paletteMap, drapeBoard } from './charts.js';
 
 const CSS = `@page{size:A4;margin:0}
@@ -50,6 +51,9 @@ thead th{font-weight:600;border:0}td.n,th.n{text-align:right;white-space:nowrap;
 .combos{display:grid;grid-template-columns:repeat(3,1fr);gap:6mm}.combo div{height:20mm;display:grid;grid-template-columns:2fr 1fr}.combo p{font-size:12px;margin-top:6px}
 .look{display:grid;grid-template-columns:6fr 3fr 2fr;gap:2px;font-size:11.5px;line-height:1.35}.look i{margin-bottom:5px}
 .sign{display:grid;grid-template-columns:1fr 1fr;gap:10mm;margin-top:8px}.sign div{border-top:1px solid var(--ink);padding-top:6px;min-height:20mm;font-size:12px}
+.cl{display:grid;grid-template-columns:repeat(4,1fr);gap:4mm;margin-top:12px}.cl img,.cl i{display:block;width:100%;aspect-ratio:1/.96;object-fit:cover;border-radius:3mm}.cl b{display:block;margin-top:6px;font-size:13.5px}.cl span{font-size:11px}.cl .pill{margin-top:3px}
+.dye{display:grid;grid-template-columns:25mm repeat(6,1fr);gap:2mm;align-items:center;font-size:12px}.dye img,.dye i{display:block;width:100%;height:16mm;object-fit:cover;border-radius:1.6mm}.dye span{font-size:10px;line-height:1.3;align-self:start}
+.try{display:grid;grid-template-columns:repeat(5,1fr);gap:4mm;font-size:11px;line-height:1.4}.try b{display:block;font-size:12.5px;margin-bottom:2px}.look2{display:grid;grid-template-columns:1fr 1fr;gap:4mm;margin-top:4mm}.look2 div{background:var(--pale);border-radius:3mm;padding:2.6mm 5mm}.look2 b{display:block}
 @media screen and (max-width:820px){.page{width:auto;min-height:0;margin:0 0 12px;padding:24px 18px 60px}.foot{left:18px;right:18px}.cover{grid-template-columns:1fr}.key{grid-template-columns:1fr 1fr}h1{font-size:38px}.chart,.tw{overflow-x:auto}.chart svg{min-width:600px}.tw table{min-width:560px}.sw{grid-template-columns:repeat(3,1fr)}.row,.combos,.sign{grid-template-columns:1fr}}
 @media print{body{background:#fff}.page{margin:0;min-height:0;height:296.8mm}}`;
 
@@ -59,9 +63,13 @@ const L = (hex) => labOfHex(hex)[0], fill = (hex) => `class="${L(hex) > 93 ? 'ed
 const lower = (s) => s.charAt(0).toLowerCase() + s.slice(1);
 const STATUS = { ok: 'Pass', warn: 'Review', retake: 'Retake' };
 
+// Những mẫu vải báo cáo cần: bốn mẫu lớn cùng một màu, rồi ba loại nên tìm trong sáu màu gần mặt
+const nearSix = (id) => fullPalette(id).slice(-9).slice(0, 6);
+export const clothsFor = (id) => { const { best, against } = fabricsOf(id), hero = SEASONS[id].face[0].hex; return [...[...best, against].map((f) => ({ tex: f.tex, hex: hero, width: 400 })), ...best.flatMap((f) => nearSix(id).map((x) => ({ tex: f.tex, hex: x.hex, width: 240 })))]; };
+
 // Cụm đậm và cụm nhạt là hai khối liền, chung một hàng khi đủ chỗ
 const two = (t) => { const i = t.indexOf(', ') < 0 ? (t.split(' ').length === 2 ? t.indexOf(' ') : -1) : t.indexOf(', ') + 1; return i < 0 ? t : `<span>${t.slice(0, i)}</span> <em>${t.slice(i + 1)}</em>`; };
-export function buildReport({ label, age, date, photo, images = {}, drapes = {}, m, result, checked, reviewed, worn = true, goals, expert, font, credit = '' }) {
+export function buildReport({ label, age, date, photo, images = {}, cloths = {}, drapes = {}, m, result, checked, reviewed, worn = true, goals, expert, font, credit = '' }) {
   const tests = result.tests, a = SEASONS[checked.primary], b = SEASONS[checked.secondary], skin = [m.L, m.a, m.b], hex = hexOfLab(skin), r = m.regions || {}, ft = m.features || {};
   const cases = sensitivity(m, tests), rank = ranking(m, tests), margin = cases[0].margin, c = contrastOf(m, tests);
   const areas = [['Left cheek', r.left], ['Right cheek', r.right], ['Forehead', r.forehead], ['Neck', r.neck]].filter(([, v]) => v).map(([name, lab]) => ({ name, lab, hex: hexOfLab(lab) }));
@@ -119,6 +127,14 @@ export function buildReport({ label, age, date, photo, images = {}, drapes = {},
   const fits = outfitsFor(checked.primary).map((o) => `<div>${images[o.near.hex] ? `<img src="${esc(images[o.near.hex])}" alt="Client wearing ${esc(o.near.name)}">` : `<i class="none" style="background:${o.near.hex}"></i>`}<div class="strip">${[o.main, o.near, o.accent].map((x) => `<i style="background:${x.hex}"></i>`).join('')}</div><b>${o.name}</b>${esc(o.near.name)}, ${esc(lower(o.main.name))} neutral, ${esc(lower(o.accent.name))} accent</div>`).join('');
   page(`${worn ? 'Garment colours are changed on the client’s own photo' : 'The garment in this photo could not be recoloured, so colours appear as flat swatches'}. Makeup guidance is professional convention, so test it on skin before buying`, `<h2>Four outfits by occasion, with a makeup map</h2><div class="fits">${fits}</div>
   <h3>Makeup map</h3>${makeupFor(checked.primary, m).map((r) => `<div class="mk"><div><b>${r.name}</b><p>${esc(r.note)}</p></div><div class="sw">${r.shades.map((x) => `<div><i ${fill(x.hex)}></i><span>${esc(x.name)}<br>${x.hex}</span></div>`).join('')}</div></div>`).join('')}`);
+
+  const fab = fabricsOf(checked.primary), hero = a.face[0], six = nearSix(checked.primary), cloth = (f, x) => (cloths[f.tex + x.hex] ? `<img src="${esc(cloths[f.tex + x.hex])}" alt="${esc(f.name)}, ${esc(x.name)}">` : `<i style="background:${x.hex}"></i>`);
+  page('Fabric matching is a professional convention. Swatches are recoloured photos and show the surface only', `<h2>Fabrics for ${a.name}, three to look for and one to keep away</h2>
+  <p>All four swatches are dyed ${esc(lower(hero.name))} ${hero.hex}. Only the surface differs.</p><div class="cl">${[...fab.best, fab.against].map((f, i) => `<div>${cloth(f, hero)}<b>${esc(f.name)}</b><span class="soft">${esc(f.fibre)}</span>${i === 3 ? '<br><span class="pill see">Away from face</span>' : ''}</div>`).join('')}</div>
+  <div class="look2"><div><span class="soft">Surface to look for</span><b>${esc(fab.look)}</b></div><div><span class="soft">Away from face</span><b>${esc(fab.far)}</b></div></div>
+  <h3>The three fabrics in six colours for near the face</h3><div class="dye">${fab.best.map((f) => `<b>${esc(f.name)}</b>${six.map((x) => cloth(f, x)).join('')}`).join('')}<span></span>${six.map((x) => `<span>${esc(x.name)}<br>${x.hex}</span>`).join('')}</div>
+  <h3>Choose by how you will wear it</h3>${table(['Need', 'From the three above', 'Fibres to look for'], Object.values(NEEDS).map((k) => [[esc(k.name), 'tag'], esc(fab.best.filter(k.ok).map((f) => f.name).join(', ')) || 'None fits', esc(k.text)]), 'dense')}
+  <h3>Five tests in the shop</h3><div class="try">${TRY.map(([k, v]) => `<div><b>${esc(k)}</b>${esc(v)}</div>`).join('')}</div>`);
 
   const issues = checked.issues || [];
   page(reviewed ? 'AI Personal Colour receives only measurements, never the photo, and can only keep or lower the certainty' : 'Not yet reviewed by AI Personal Colour', `<h2>${todo.length ? `The app ran ${checked.findings.length} checks, ${todo.length} flagged for review` : `All ${checked.findings.length} checks passed`}</h2>
